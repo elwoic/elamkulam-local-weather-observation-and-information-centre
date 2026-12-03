@@ -39,6 +39,8 @@
     visibilityMeters: 10000
   };
 
+  window.ElwoicEngineState = EngineState; 
+  
   // Rain History & State Tracker
   const RainTracker = {
     rateHistory: [],       // Last 5 rain rate readings
@@ -459,6 +461,7 @@
 
       if (nowcast?.analytics?.solar_elevation_deg != null) {
         EngineState.solarElevation = nowcast.analytics.solar_elevation_deg;
+        EngineState.solarElevationLive = true; 
       }
       if (nowcast?.analytics?.visibility_m != null) {
         EngineState.visibilityMeters = nowcast.analytics.visibility_m;
