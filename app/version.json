@@ -1,7 +1,7 @@
 {
   "version": "1.2.1",
   "versionCode": 7,
-  "downloadUrl": "https://github.com/elwoic/elamkulam-local-weather-observation-and-information-centre/releases/download/v1.2.1/ELWOIC.apk",
+  "downloadUrl": "https://github.com/elwoic/elamkulam-local-weather-observation-and-information-centre/releases/download/v1.2.1/ELWOIC-Release-APK.zip"
   "updateMessage": "ELWOIC v1.2.1: Compact 2×2 transparent home widget (gust + direction & daily rain), full Malayalam ECMWF day & 3-hour explanations, 5-day meteogram, day-so-far WhatsApp share report, Support ELWOIC link in About, improved update popups with accurate file size, and tap-to-read popups for long text.",
   "forceUpdate": false,
   "sha256": "47ef23361ec4ac3d9f203d7091c1439fe606c31660c7584153f0d97e476eb158",
