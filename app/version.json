@@ -1,9 +1,9 @@
 {
-  "version": "1.2.0",
-  "versionCode": 6,
-  "downloadUrl": "https://github.com/elwoic/elamkulam-local-weather-observation-and-information-centre/releases/download/1.2.0/ELWOIC.apk",
-  "updateMessage": "Encrypted Member Profile Photos (view on Digital ID, upload during registration, or request photo updates for approval), Multi-Device Active Sessions & remote sign-out, full Update Request conversation threads with instant replies, secure 2-minute PDF print links, OTP cooldown timers, and a new realistic Kerala landscape weather animation.",
+  "version": "1.2.1",
+  "versionCode": 7,
+  "downloadUrl": "https://github.com/elwoic/elamkulam-local-weather-observation-and-information-centre/releases/download/v1.2.1/ELWOIC.apk",
+  "updateMessage": "ELWOIC v1.2.1: Compact 2×2 transparent home widget (gust + direction & daily rain), full Malayalam ECMWF day & 3-hour explanations, 5-day meteogram, day-so-far WhatsApp share report, Support ELWOIC link in About, improved update popups with accurate file size, and tap-to-read popups for long text.",
   "forceUpdate": false,
-  "sha256": "cf981e991e2911b90e3c6dd859d0f1d89b9dd2196e96f18cdd49067706fcb2e1",
-  "fileSizeBytes": 46
+  "sha256": "47ef23361ec4ac3d9f203d7091c1439fe606c31660c7584153f0d97e476eb158",
+  "fileSizeBytes": 44
 }
