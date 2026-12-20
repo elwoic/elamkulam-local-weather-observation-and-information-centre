@@ -19,7 +19,6 @@
 
   <style>
     :root {
-      /* High-trust Institutional Palette (Google / Play Store / Civic Portal inspired) */
       --bg-page: #f4f6f9;
       --bg-surface: #ffffff;
       --bg-surface-muted: #f8fafc;
@@ -34,7 +33,6 @@
 
       --brand-navy: #0b2545;
       --brand-blue: #1a56db;
-      --brand-blue-hover: #1e40af;
       --trust-green: #059669;
       --trust-green-bg: #ecfdf5;
       --trust-green-border: #a7f3d0;
@@ -47,7 +45,6 @@
 
       --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.1);
       --shadow-lg: 0 24px 60px rgba(11, 37, 69, 0.22);
 
       --radius-sm: 8px;
@@ -87,9 +84,9 @@
 
     .mono { font-family: var(--font-mono); font-size: 0.88em; }
 
-    /* =====================================================
-       TOP OFFICIAL DOMAIN VERIFICATION STRIP
-       ===================================================== */
+    section[id], div[id] { scroll-margin-top: 90px; }
+
+    /* Top Verification Strip */
     .official-strip {
       background: var(--bg-strip);
       color: var(--text-on-dark-muted);
@@ -105,12 +102,7 @@
       flex-wrap: wrap;
       padding: 6px 0;
     }
-    .official-strip-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 500;
-    }
+    .official-strip-left { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
     .strip-lock {
       display: inline-flex;
       align-items: center;
@@ -124,14 +116,12 @@
     }
     .official-strip strong { color: #ffffff; font-weight: 600; }
 
-    /* =====================================================
-       STICKY HEADER
-       ===================================================== */
+    /* Header */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
       box-shadow: var(--shadow-xs);
@@ -143,13 +133,7 @@
       gap: 16px;
       min-height: 68px;
     }
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--brand-navy);
-      text-decoration: none;
-    }
+    .brand-mark { display: inline-flex; align-items: center; gap: 12px; color: var(--brand-navy); text-decoration: none; }
     .brand-mark:hover { text-decoration: none; }
     .brand-logo-slot {
       width: 40px;
@@ -165,29 +149,14 @@
       flex-shrink: 0;
       border: 1px solid rgba(11, 37, 69, 0.12);
     }
-    .brand-logo-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #ffffff;
-      display: block;
-    }
+    .brand-logo-slot img { width: 100%; height: 100%; object-fit: contain; background: #ffffff; display: block; }
     .brand-logo-slot.has-image .brand-fallback { display: none; }
     .brand-text-wrap { display: flex; flex-direction: column; line-height: 1.15; }
     .brand-name { font-size: 1.02rem; font-weight: 800; letter-spacing: 0.03em; color: var(--brand-navy); }
     .brand-sub { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.02em; }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-    .nav-links a {
-      color: var(--text-secondary);
-      transition: color 0.15s ease;
-    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.88rem; font-weight: 600; }
+    .nav-links a { color: var(--text-secondary); transition: color 0.15s ease; }
     .nav-links a:hover { color: var(--brand-blue); text-decoration: none; }
 
     .language-toggle {
@@ -201,16 +170,10 @@
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .language-toggle:hover {
-      background: var(--bg-surface-muted);
-      border-color: var(--brand-navy);
-    }
+    .language-toggle:hover { background: var(--bg-surface-muted); border-color: var(--brand-navy); }
 
-    /* =====================================================
-       HERO SECTION — AUTHORITATIVE DARK NAVY
-       ===================================================== */
+    /* Hero */
     .hero-section {
       position: relative;
       background: var(--bg-hero);
@@ -218,20 +181,8 @@
       padding: 52px 0 60px;
       overflow: hidden;
     }
-    /* Background Image Slot for Hero Watermark / Aerial / Weather Graphic */
-    .hero-bg-slot {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.14;
-      overflow: hidden;
-    }
-    .hero-bg-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      mix-blend-mode: luminosity;
-    }
+    .hero-bg-slot { position: absolute; inset: 0; pointer-events: none; opacity: 0.14; overflow: hidden; }
+    .hero-bg-slot img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: luminosity; }
     .hero-section::after {
       content: "";
       position: absolute;
@@ -241,7 +192,6 @@
         radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.18), transparent 42%);
       pointer-events: none;
     }
-
     .hero-grid {
       position: relative;
       z-index: 2;
@@ -250,13 +200,7 @@
       gap: 44px;
       align-items: center;
     }
-
-    .app-identity {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      margin-bottom: 22px;
-    }
+    .app-identity { display: flex; align-items: center; gap: 20px; margin-bottom: 22px; }
     .app-icon-box {
       width: 84px;
       height: 84px;
@@ -292,7 +236,6 @@
       height: 8px;
       border-radius: 50%;
       background: #34d399;
-      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
       animation: pulse-ring 2.2s infinite;
     }
     @keyframes pulse-ring {
@@ -301,28 +244,13 @@
       100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
     }
 
-    .hero-title {
-      margin: 0;
-      font-size: clamp(2rem, 3.8vw, 2.85rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.12;
-      color: #ffffff;
-    }
-    .hero-lead {
-      margin: 0 0 24px;
-      font-size: 1.04rem;
-      color: var(--text-on-dark-muted);
-      max-width: 58ch;
-      line-height: 1.72;
-    }
+    .hero-title { margin: 0; font-size: clamp(2rem, 3.8vw, 2.85rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; color: #ffffff; }
+    .hero-lead { margin: 0 0 24px; font-size: 1.04rem; color: var(--text-on-dark-muted); max-width: 58ch; line-height: 1.72; }
     .hero-lead strong { color: #ffffff; font-weight: 600; }
 
-    /* Play Store–style Metrics Bar */
     .play-stats-bar {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0;
       max-width: 520px;
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -330,23 +258,10 @@
       margin-bottom: 26px;
       backdrop-filter: blur(8px);
     }
-    .meta-chip {
-      padding: 12px 16px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #ffffff;
-      text-align: center;
-      border-right: 1px solid rgba(255, 255, 255, 0.14);
-    }
+    .meta-chip { padding: 12px 16px; font-size: 0.88rem; font-weight: 700; color: #ffffff; text-align: center; border-right: 1px solid rgba(255, 255, 255, 0.14); }
     .meta-chip:last-child { border-right: none; }
 
-    .cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
+    .cta-group { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 14px; }
     .btn-download {
       position: relative;
       overflow: hidden;
@@ -363,7 +278,7 @@
       font-weight: 800;
       text-decoration: none;
       box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
-      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.18s ease, background 0.18s ease;
     }
     .btn-download::after {
       content: "";
@@ -380,12 +295,7 @@
       0%, 70% { left: -120%; }
       100% { left: 160%; }
     }
-    .btn-download:hover {
-      text-decoration: none;
-      background: #34d399;
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(16, 185, 129, 0.45);
-    }
+    .btn-download:hover { text-decoration: none; background: #34d399; transform: translateY(-2px); }
 
     .btn-secondary {
       display: inline-flex;
@@ -401,21 +311,11 @@
       font-size: 0.92rem;
       font-weight: 600;
       text-decoration: none;
-      transition: background 0.16s ease, border-color 0.16s ease;
     }
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.45);
-      text-decoration: none;
-    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.16); text-decoration: none; }
 
-    .download-note {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--text-on-dark-muted);
-    }
+    .download-note { margin: 0; font-size: 0.84rem; color: var(--text-on-dark-muted); }
 
-    /* Trust Strip inside Hero */
     .download-trust {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -428,8 +328,8 @@
       gap: 10px;
       padding: 12px 14px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
     .trust-icon {
       display: grid;
@@ -438,7 +338,7 @@
       height: 24px;
       flex: 0 0 24px;
       border-radius: 50%;
-      background: rgba(16, 185, 129, 0.2);
+      background: rgba(16, 185, 129, 0.22);
       color: #34d399;
       font-size: 0.78rem;
       font-weight: 800;
@@ -447,7 +347,6 @@
     .trust-item small { display: block; margin-top: 3px; color: var(--text-on-dark-muted); font-size: 0.74rem; line-height: 1.4; }
     .trust-item a { color: #7dd3fc; text-decoration: underline; }
 
-    /* Hero Device Frame */
     .hero-preview-frame {
       position: relative;
       background: rgba(255, 255, 255, 0.08);
@@ -470,71 +369,19 @@
       padding: 16px;
       overflow: hidden;
     }
-    .phone-screen-slot img {
-      width: 100%;
-      height: 100%;
-      max-height: 390px;
-      object-fit: cover;
-      border-radius: 14px;
-      display: block;
-      cursor: zoom-in;
-      transition: transform 0.3s ease;
-    }
-    .phone-screen-slot img:hover { transform: scale(1.02); }
+    .phone-screen-slot img { width: 100%; height: 100%; max-height: 390px; object-fit: cover; border-radius: 14px; display: block; cursor: zoom-in; }
 
-    .placeholder-badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      background: rgba(26, 86, 219, 0.12);
-      color: var(--brand-blue);
-      font-size: 0.72rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
+    .placeholder-badge { display: inline-block; padding: 3px 10px; border-radius: var(--radius-pill); background: rgba(26, 86, 219, 0.12); color: var(--brand-blue); font-size: 0.72rem; font-weight: 700; margin-bottom: 6px; }
     .placeholder-title { margin: 0 0 4px; font-size: 0.94rem; font-weight: 700; color: var(--text-primary); }
     .placeholder-desc { margin: 0; font-size: 0.82rem; color: var(--text-muted); max-width: 28ch; }
-    .placeholder-path {
-      margin-top: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      background: var(--bg-surface-muted);
-      padding: 2px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border-subtle);
-    }
-    .phone-screen-slot .placeholder-title { color: #ffffff; }
-    .phone-screen-slot .placeholder-desc { color: var(--text-on-dark-muted); }
+    .placeholder-path { margin-top: 8px; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); background: var(--bg-surface-muted); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border-subtle); }
+    .phone-screen-slot .placeholder-title, .phone-screen-slot .placeholder-desc { color: #ffffff; }
 
-    /* =====================================================
-       OFFICIAL IDENTITY & BRAND ASSET BAR (LOGO / MASCOT / BADGES)
-       ===================================================== */
-    .identity-bar {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 18px 0;
-    }
-    .identity-bar-grid {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .identity-bar-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-    }
-    .brand-art-rail {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
+    /* Brand Bar */
+    .identity-bar { background: #ffffff; border-bottom: 1px solid var(--border-subtle); padding: 18px 0; }
+    .identity-bar-grid { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .identity-bar-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .brand-art-rail { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .brand-art-item {
       display: inline-flex;
       align-items: center;
@@ -543,51 +390,33 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-pill);
       background: var(--bg-surface-muted);
-      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .brand-art-item:hover { border-color: var(--brand-blue); transform: translateY(-1px); }
-    .brand-art-item img {
-      width: 30px;
-      height: 30px;
-      object-fit: contain;
+    .brand-thumb {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
+      background: var(--brand-navy);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
     }
+    .brand-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #ffffff; }
     .brand-art-item strong { display: block; font-size: 0.78rem; color: var(--brand-navy); line-height: 1.2; }
     .brand-art-item small { display: block; font-size: 0.65rem; font-family: var(--font-mono); color: var(--text-muted); }
 
-    /* =====================================================
-       GENERAL SECTIONS
-       ===================================================== */
+    /* Sections */
     section { padding: 52px 0; position: relative; }
     .section-alt { background: #ffffff; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
-
     .section-header { margin-bottom: 28px; }
-    .section-eyebrow {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--brand-blue);
-      margin-bottom: 6px;
-    }
-    .section-title {
-      margin: 0 0 8px;
-      font-size: clamp(1.5rem, 2.6vw, 2rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--brand-navy);
-    }
-    .section-subtitle {
-      margin: 0;
-      color: var(--text-secondary);
-      max-width: 72ch;
-      font-size: 0.98rem;
-    }
+    .section-eyebrow { display: inline-block; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--brand-blue); margin-bottom: 6px; }
+    .section-title { margin: 0 0 8px; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -0.025em; color: var(--brand-navy); }
+    .section-subtitle { margin: 0; color: var(--text-secondary); max-width: 72ch; font-size: 0.98rem; }
 
-    /* Mascot Spotlight Card (Optional Brand Slot) */
     .mascot-banner {
       display: grid;
       grid-template-columns: auto 1fr;
@@ -603,377 +432,106 @@
       width: 72px;
       height: 72px;
       border-radius: 16px;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
+      background: var(--brand-navy);
+      color: #ffffff;
+      font-weight: 800;
       display: grid;
       place-items: center;
       overflow: hidden;
+      position: relative;
       flex-shrink: 0;
     }
-    .mascot-slot-box img { width: 100%; height: 100%; object-fit: contain; }
+    .mascot-slot-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #ffffff; }
     .mascot-banner h3 { margin: 0 0 4px; font-size: 1rem; color: var(--brand-navy); }
     .mascot-banner p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
 
-    /* Screenshot Gallery */
-    .screenshot-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
-    .screenshot-slot {
-      border-radius: var(--radius-md);
-      background: var(--bg-surface-muted);
-      border: 1px solid var(--border-subtle);
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      box-shadow: var(--shadow-xs);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .screenshot-slot:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
-    .screenshot-slot img {
-      width: 100%;
-      height: 260px;
-      object-fit: cover;
-      border-radius: var(--radius-sm);
-      display: block;
-      cursor: zoom-in;
-    }
+    .screenshot-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+    .screenshot-slot { border-radius: var(--radius-md); background: var(--bg-surface-muted); border: 1px solid var(--border-subtle); padding: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: var(--shadow-xs); }
+    .screenshot-slot img { width: 100%; height: 260px; object-fit: cover; border-radius: var(--radius-sm); display: block; cursor: zoom-in; }
 
-    /* Specs Grid */
-    .specs-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .spec-item {
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      border-top: 3px solid var(--brand-navy);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-xs);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .spec-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-    .spec-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
+    .specs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .spec-item { background: #ffffff; border: 1px solid var(--border-subtle); border-top: 3px solid var(--brand-navy); border-radius: var(--radius-md); padding: 18px 20px; box-shadow: var(--shadow-xs); }
+    .spec-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 6px; }
     .spec-value { font-size: 0.98rem; font-weight: 700; color: var(--brand-navy); word-break: break-word; }
 
-    /* Distribution Architecture */
-    .dist-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: 24px;
-      align-items: start;
-    }
+    .dist-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px; align-items: start; }
     .two-part-cards { display: grid; gap: 16px; }
-    .part-card {
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      border-left: 4px solid var(--brand-blue);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-xs);
-    }
+    .part-card { background: #ffffff; border: 1px solid var(--border-subtle); border-left: 4px solid var(--brand-blue); border-radius: var(--radius-md); padding: 20px 22px; box-shadow: var(--shadow-xs); }
     .part-card.teal-accent { border-left-color: var(--trust-green); }
     .part-card h3 { margin: 0 0 8px; font-size: 1.04rem; color: var(--brand-navy); }
     .part-card p { margin: 0; font-size: 0.93rem; color: var(--text-secondary); }
 
-    .flow-diagram {
-      background: var(--bg-surface-muted);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-    }
+    .flow-diagram { background: var(--bg-surface-muted); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 24px; }
     .flow-diagram h3 { margin: 0 0 16px; font-size: 1.04rem; color: var(--brand-navy); }
     .flow-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-    .flow-node {
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 11px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--shadow-xs);
-    }
-    .flow-tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      background: #eff6ff;
-      color: var(--brand-blue);
-      white-space: nowrap;
-    }
+    .flow-node { background: #ffffff; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 11px 14px; font-size: 0.9rem; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .flow-tag { font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: var(--radius-pill); background: #eff6ff; color: var(--brand-blue); white-space: nowrap; }
     .flow-tag.gh { background: #f1f5f9; color: #0f172a; }
     .flow-tag.os { background: var(--trust-green-bg); color: var(--trust-green); }
     .flow-arrow { text-align: center; color: var(--brand-blue); font-weight: 800; line-height: 1; }
 
-    /* Security Section */
-    .transparency-banner {
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      border-left: 4px solid #d97706;
-      border-radius: var(--radius-md);
-      padding: 16px 20px;
-      margin-bottom: 22px;
-      font-size: 0.93rem;
-      color: var(--amber-text);
-    }
-    .security-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .security-item {
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-xs);
-    }
+    .transparency-banner { background: var(--amber-bg); border: 1px solid var(--amber-border); border-left: 4px solid #d97706; border-radius: var(--radius-md); padding: 16px 20px; margin-bottom: 22px; font-size: 0.93rem; color: var(--amber-text); }
+    .security-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .security-item { background: #ffffff; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 20px 22px; box-shadow: var(--shadow-xs); }
     .security-item h3 { margin: 0 0 6px; font-size: 1rem; color: var(--brand-navy); }
     .security-item p { margin: 0; font-size: 0.92rem; color: var(--text-secondary); }
 
-    details.tech-drawer {
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      padding: 18px 22px;
-      box-shadow: var(--shadow-xs);
-    }
-    details.tech-drawer summary {
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--brand-navy);
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    details.tech-drawer { background: #ffffff; border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 18px 22px; }
+    details.tech-drawer summary { cursor: pointer; font-weight: 700; font-size: 0.98rem; color: var(--brand-navy); list-style: none; display: flex; align-items: center; justify-content: space-between; }
     details.tech-drawer summary::-webkit-details-marker { display: none; }
     .checksum-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-subtle); }
-    .checksum-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: #0f172a;
-      color: #e2e8f0;
-      border-radius: var(--radius-sm);
-      padding: 14px 16px;
-      margin: 10px 0;
-      flex-wrap: wrap;
-    }
+    .checksum-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #0f172a; color: #e2e8f0; border-radius: var(--radius-sm); padding: 14px 16px; margin: 10px 0; flex-wrap: wrap; }
     .checksum-code { font-family: var(--font-mono); font-size: 0.84rem; word-break: break-all; color: #6ee7b7; }
-    .btn-copy {
-      padding: 8px 16px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: #1e293b;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-    .btn-copy:hover { background: #334155; }
+    .btn-copy { padding: 8px 16px; border-radius: var(--radius-sm); border: 1px solid rgba(255, 255, 255, 0.25); background: #1e293b; color: #ffffff; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
 
-    /* Install Steps */
-    .steps-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .step-card {
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      box-shadow: var(--shadow-xs);
-    }
-    .step-num {
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-      border-radius: 10px;
-      background: var(--brand-navy);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.92rem;
-      display: grid;
-      place-items: center;
-    }
+    .steps-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .step-card { background: #ffffff; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; }
+    .step-num { width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px; background: var(--brand-navy); color: #ffffff; font-weight: 800; font-size: 0.92rem; display: grid; place-items: center; }
     .step-card h3 { margin: 0 0 4px; font-size: 0.98rem; color: var(--brand-navy); }
     .step-card p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
+    .install-callout { margin-top: 18px; background: var(--trust-green-bg); border: 1px solid var(--trust-green-border); border-left: 4px solid var(--trust-green); border-radius: var(--radius-md); padding: 16px 20px; font-size: 0.92rem; color: #064e3b; }
 
-    .install-callout {
-      margin-top: 18px;
-      background: var(--trust-green-bg);
-      border: 1px solid var(--trust-green-border);
-      border-left: 4px solid var(--trust-green);
-      border-radius: var(--radius-md);
-      padding: 16px 20px;
-      font-size: 0.92rem;
-      color: #064e3b;
-    }
-
-    /* Updates */
     .updates-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .update-card {
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      box-shadow: var(--shadow-xs);
-    }
+    .update-card { background: #ffffff; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 22px; }
     .update-card h3 { margin: 0 0 8px; font-size: 1.04rem; color: var(--brand-navy); }
     .update-card p { margin: 0; font-size: 0.93rem; color: var(--text-secondary); }
 
-    /* FAQ */
     .faq-list { display: flex; flex-direction: column; gap: 10px; }
-    details.faq-item {
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 16px 20px;
-      box-shadow: var(--shadow-xs);
-      transition: border-color 0.18s ease;
-    }
+    details.faq-item { background: #ffffff; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px 20px; }
     details.faq-item[open] { border-color: var(--brand-blue); }
-    details.faq-item summary {
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--brand-navy);
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    details.faq-item summary { cursor: pointer; font-weight: 700; font-size: 0.98rem; color: var(--brand-navy); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     details.faq-item summary::-webkit-details-marker { display: none; }
-    details.faq-item summary::after {
-      content: "+";
-      font-size: 1.3rem;
-      font-weight: 600;
-      color: var(--brand-blue);
-      flex-shrink: 0;
-    }
+    details.faq-item summary::after { content: "+"; font-size: 1.3rem; font-weight: 600; color: var(--brand-blue); flex-shrink: 0; }
     details.faq-item[open] summary::after { content: "−"; }
-    .faq-answer {
-      margin: 12px 0 0;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.93rem;
-      color: var(--text-secondary);
-    }
+    .faq-answer { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--border-subtle); font-size: 0.93rem; color: var(--text-secondary); }
 
-    /* Footer */
-    .site-footer {
-      background: var(--bg-strip);
-      color: var(--text-on-dark-muted);
-      padding: 44px 0 28px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 28px;
-      margin-bottom: 28px;
-    }
+    .site-footer { background: var(--bg-strip); color: var(--text-on-dark-muted); padding: 44px 0 28px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; margin-bottom: 28px; }
     .footer-title { margin: 0 0 10px; font-size: 0.95rem; font-weight: 700; color: #ffffff; }
     .footer-text { margin: 0; font-size: 0.88rem; color: var(--text-on-dark-muted); }
     .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; }
     .footer-links a { color: #93c5fd; }
-    .footer-links a:hover { color: #ffffff; }
-    .footer-bottom {
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.82rem;
-      color: #94a3b8;
-    }
+    .footer-bottom { padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.82rem; color: #94a3b8; }
 
-    /* Image Viewer Lightbox */
-    .image-viewer {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(5, 16, 28, 0.94);
-    }
+    .image-viewer { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(5, 16, 28, 0.94); }
     .image-viewer.is-open { display: flex; }
     .image-viewer-content { display: flex; flex-direction: column; align-items: center; gap: 12px; width: min(100%, 1000px); max-height: 100%; }
-    .image-viewer img { display: block; max-width: 100%; max-height: calc(100vh - 150px); object-fit: contain; border-radius: 12px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45); }
+    .image-viewer img { display: block; max-width: 100%; max-height: calc(100vh - 150px); object-fit: contain; border-radius: 12px; }
     .image-viewer-caption { margin: 0; color: #ffffff; text-align: center; font-size: 0.92rem; }
     .image-viewer-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
-    .image-viewer-controls button, .image-viewer-controls a {
-      min-height: 42px;
-      padding: 9px 16px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: var(--radius-sm);
-      background: #1e293b;
-      color: #ffffff;
-      font: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .image-viewer-controls button:hover, .image-viewer-controls a:hover { background: #334155; text-decoration: none; }
+    .image-viewer-controls button, .image-viewer-controls a { min-height: 42px; padding: 9px 16px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: var(--radius-sm); background: #1e293b; color: #ffffff; font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; text-decoration: none; }
     .image-viewer-close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; padding: 0 !important; font-size: 1.5rem !important; line-height: 1; }
 
-    /* Scroll Reveal Animations */
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-    }
-
     @media (max-width: 980px) {
       .hero-grid, .dist-layout, .footer-grid { grid-template-columns: 1fr; }
-      .screenshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .specs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .screenshot-grid, .specs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 680px) {
       .nav-links { display: none; }
-      .play-stats-bar, .download-trust, .specs-grid, .security-grid, .steps-list, .updates-grid, .screenshot-grid {
-        grid-template-columns: 1fr;
-      }
+      .play-stats-bar, .download-trust, .specs-grid, .security-grid, .steps-list, .updates-grid, .screenshot-grid { grid-template-columns: 1fr; }
       .meta-chip { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
       .meta-chip:last-child { border-bottom: none; }
       .btn-download, .btn-secondary { width: 100%; }
@@ -982,7 +540,6 @@
   </style>
 </head>
 <body>
-  <!-- Official Domain Verification Strip -->
   <div class="official-strip">
     <div class="container official-strip-inner">
       <div class="official-strip-left">
@@ -993,14 +550,17 @@
     </div>
   </div>
 
-  <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-mark" href="https://elwoic.in">
         <span class="brand-logo-slot" aria-hidden="true">
-          <span class="brand-fallback">E</span>
-          <!-- IMAGE SLOT: Header Logo -->
-          <img src="./assets/elwoic-logo.png" alt="" onload="this.parentElement.classList.add('has-image');" onerror="this.style.display='none';" />
+          <span class="brand-fallback">EL</span>
+          <img
+            src="/pictures/Elamkulam%20Weather%20Logo%20Design.1.png"
+            alt=""
+            onload="this.parentElement.classList.add('has-image');"
+            onerror="this.remove();"
+          />
         </span>
         <span class="brand-text-wrap">
           <span class="brand-name">ELWOIC</span>
@@ -1020,11 +580,9 @@
   </header>
 
   <main>
-    <!-- Section 1: Authoritative Hero -->
     <section class="hero-section" aria-labelledby="hero-heading">
-      <!-- BACKGROUND IMAGE SLOT: Replace src with your wide weather/station banner photo -->
       <div class="hero-bg-slot" aria-hidden="true">
-        <img src="./assets/hero-bg.jpg" alt="" onerror="this.style.display='none';" />
+        <img src="/pictures/ELWOIC_Station.jpg" alt="" onerror="this.remove();" />
       </div>
 
       <div class="container">
@@ -1032,11 +590,10 @@
           <div>
             <div class="app-identity">
               <div class="app-icon-box">
-                <!-- IMAGE SLOT: Official App Icon (512x512 PNG recommended) -->
                 <img
-                  src="./assets/elwoic-app-icon.png"
+                  src="/pictures/Elamkulam%20Weather%20Logo%20Design.1.png"
                   alt="ELWOIC Android application icon"
-                  onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:900;font-size:1.75rem;&quot;>EL</span>';"
+                  onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: 'EL', style: 'font-weight:900;font-size:1.75rem;' }));"
                 />
               </div>
               <div>
@@ -1116,32 +673,30 @@
       </div>
     </section>
 
-    <!-- Brand Logos, Icons & Mascots Strip (Place your extra image filenames here) -->
     <div class="identity-bar">
       <div class="container identity-bar-grid">
         <span class="identity-bar-label">Official Brand &amp; Verification Assets</span>
         <div class="brand-art-rail">
           <div class="brand-art-item">
-            <img src="./assets/elwoic-logo.png" alt="ELWOIC Logo" onerror="this.style.display='none';" />
+            <span class="brand-thumb">EM<img src="/pictures/Elamkulam%20Weather%20Logo%20Design.1.png" alt="ELWOIC Emblem" onerror="this.remove();" /></span>
             <span><strong>ELWOIC Emblem</strong><small>/pictures/Elamkulam Weather Logo Design.1.png</small></span>
           </div>
           <div class="brand-art-item">
-            <img src="./assets/elwoic-mascot.png" alt="ELWOIC Mascot" onerror="this.style.display='none';" />
+            <span class="brand-thumb">MC<img src="/pictures/elwoic%20character.png" alt="ELWOIC Mascot" onerror="this.remove();" /></span>
             <span><strong>ELWOIC Mascot</strong><small>/pictures/elwoic character.png</small></span>
           </div>
           <div class="brand-art-item">
-            <img src="./assets/elwoic-seal.png" alt="ELWOIC Official Seal" onerror="this.style.display='none';" />
-            <span><strong>Official Seal</strong><small>/pictues/⭐nob.png</small></span>
+            <span class="brand-thumb">SL<img src="/pictures/nob.png" alt="ELWOIC Official Seal" onerror="this.remove();" /></span>
+            <span><strong>Official Seal</strong><small>/pictures/nob.png</small></span>
           </div>
           <div class="brand-art-item">
-            <img src="./assets/elwoic-badge.png" alt="ELWOIC Weather Badge" onerror="this.style.display='none';" />
-            <span><strong>Station Badge</strong><small>/pictues/ELWOIC copy.png</small></span>
+            <span class="brand-thumb">BD<img src="/pictures/ELWOIC%20copy.png" alt="ELWOIC Station Badge" onerror="this.remove();" /></span>
+            <span><strong>Station Badge</strong><small>/pictures/ELWOIC copy.png</small></span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Section 2: About & Screenshot Gallery -->
     <section id="about" class="section-alt reveal" aria-labelledby="about-heading">
       <div class="container">
         <div class="section-header">
@@ -1162,7 +717,6 @@
               <div class="placeholder-path">/pictures/appscreenshot-2.jpeg</div>
             </div>
           </div>
-
           <div class="screenshot-slot">
             <img src="/pictures/appscreenshot-3.jpeg" alt="ELWOIC Android app view 2" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
             <div>
@@ -1172,7 +726,6 @@
               <div class="placeholder-path">/pictures/appscreenshot-3.jpeg</div>
             </div>
           </div>
-
           <div class="screenshot-slot">
             <img src="/pictures/appscreenshot-4.jpeg" alt="ELWOIC Android app view 3" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
             <div>
@@ -1182,7 +735,6 @@
               <div class="placeholder-path">/pictures/appscreenshot-4.jpeg</div>
             </div>
           </div>
-
           <div class="screenshot-slot">
             <img src="/pictures/appscreenshot-5.jpeg" alt="ELWOIC Android app view 4" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
             <div>
@@ -1194,28 +746,25 @@
           </div>
         </div>
 
-        <!-- Optional Mascot Spotlight Slot -->
         <div class="mascot-banner">
           <div class="mascot-slot-box">
-            <img src="/pictures/elwoic character.png" alt="ELWOIC Mascot" onerror="this.style.display='none';" />
+            EL
+            <img src="/pictures/elwoic%20character.png" alt="ELWOIC Mascot" onerror="this.remove();" />
           </div>
           <div>
             <h3>ELWOIC Community Initiative</h3>
-            <p>Operated transparently from Elamkulam with verified open-release packaging. Drop your mascot PNG at <span class="mono">./assets/elwoic-mascot-large.png</span> to feature it here.</p>
+            <p>Operated transparently from Elamkulam with verified open-release packaging. Mascot slot wired to <span class="mono">/pictures/elwoic character.png</span>.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Download Information -->
     <section id="details" class="reveal" aria-labelledby="details-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Download Information</span>
           <h2 class="section-title" id="details-heading">Package &amp; Release Specifications</h2>
-          <p class="section-subtitle">
-            Key technical details for the current public release of the ELWOIC Android application.
-          </p>
+          <p class="section-subtitle">Key technical details for the current public release of the ELWOIC Android application.</p>
         </div>
 
         <div class="specs-grid">
@@ -1231,30 +780,23 @@
       </div>
     </section>
 
-    <!-- Section 4: Distribution Architecture -->
     <section id="distribution" class="section-alt reveal" aria-labelledby="distribution-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Distribution Architecture</span>
           <h2 class="section-title" id="distribution-heading">How ELWOIC Distributes the App</h2>
-          <p class="section-subtitle">
-            ELWOIC separates version metadata from the installation binary so release metadata stays lightweight on ELWOIC's domain while large APK files are served as GitHub Release assets.
-          </p>
+          <p class="section-subtitle">ELWOIC separates version metadata from the installation binary so release metadata stays lightweight on ELWOIC's domain while large APK files are served as GitHub Release assets.</p>
         </div>
 
         <div class="dist-layout">
           <div class="two-part-cards">
             <div class="part-card">
               <h3>1. APK File — GitHub Releases</h3>
-              <p>
-                The installation binary (<span class="mono">ELWOIC.apk</span>) is published as a release asset on ELWOIC's public GitHub Releases page rather than as a regular browser-uploaded repository file, supporting files larger than standard browser upload limits.
-              </p>
+              <p>The installation binary (<span class="mono">ELWOIC.apk</span>) is published as a release asset on ELWOIC's public GitHub Releases page rather than as a regular browser-uploaded repository file, supporting files larger than standard browser upload limits.</p>
             </div>
             <div class="part-card teal-accent">
               <h3>2. Update Manifest — ELWOIC Cloudflare Pages</h3>
-              <p>
-                Version details, release notes, checksums, and download metadata are published at <span class="mono">https://elwoic.in/app/version.json</span> on ELWOIC's official domain via Cloudflare Pages.
-              </p>
+              <p>Version details, release notes, checksums, and download metadata are published at <span class="mono">https://elwoic.in/app/version.json</span> on ELWOIC's official domain via Cloudflare Pages.</p>
             </div>
           </div>
 
@@ -1278,15 +820,12 @@
       </div>
     </section>
 
-    <!-- Section 5: Security and Authenticity -->
     <section id="security" class="reveal" aria-labelledby="security-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Security &amp; Authenticity</span>
           <h2 class="section-title" id="security-heading">Signing, Integrity Checks &amp; Transparency</h2>
-          <p class="section-subtitle">
-            How ELWOIC protects release authenticity and file integrity across independent distribution.
-          </p>
+          <p class="section-subtitle">How ELWOIC protects release authenticity and file integrity across independent distribution.</p>
         </div>
 
         <div class="transparency-banner">
@@ -1294,22 +833,10 @@
         </div>
 
         <div class="security-grid">
-          <div class="security-item">
-            <h3>Official Release &amp; HTTPS Transport</h3>
-            <p>The download link points directly to ELWOIC's official GitHub Release asset over HTTPS, and manifest checks target ELWOIC's official <span class="mono">elwoic.in</span> domain.</p>
-          </div>
-          <div class="security-item">
-            <h3>Permanent Signing Key via GitHub Actions</h3>
-            <p>The APK is built and signed using ELWOIC's permanent Android signing key stored in GitHub Actions Secrets, with temporary keystore files removed after build and signatures verified during release. Future updates use the same permanent signing key.</p>
-          </div>
-          <div class="security-item">
-            <h3>In-App Package &amp; Signature Validation</h3>
-            <p>The app's update system performs SHA-256 verification (when supplied in the manifest), APK ZIP/archive validation, package ID and version-code checks, signing-certificate fingerprint checks, host/redirect restrictions, HTTPS handling, and storage checks.</p>
-          </div>
-          <div class="security-item">
-            <h3>Standard Android Installation</h3>
-            <p>Once validated, installation hands off to Android's standard package installer rather than bypassing system protections.</p>
-          </div>
+          <div class="security-item"><h3>Official Release &amp; HTTPS Transport</h3><p>The download link points directly to ELWOIC's official GitHub Release asset over HTTPS, and manifest checks target ELWOIC's official <span class="mono">elwoic.in</span> domain.</p></div>
+          <div class="security-item"><h3>Permanent Signing Key via GitHub Actions</h3><p>The APK is built and signed using ELWOIC's permanent Android signing key stored in GitHub Actions Secrets, with temporary keystore files removed after build and signatures verified during release. Future updates use the same permanent signing key.</p></div>
+          <div class="security-item"><h3>In-App Package &amp; Signature Validation</h3><p>The app's update system performs SHA-256 verification (when supplied in the manifest), APK ZIP/archive validation, package ID and version-code checks, signing-certificate fingerprint checks, host/redirect restrictions, HTTPS handling, and storage checks.</p></div>
+          <div class="security-item"><h3>Standard Android Installation</h3><p>Once validated, installation hands off to Android's standard package installer rather than bypassing system protections.</p></div>
         </div>
 
         <details class="tech-drawer" open>
@@ -1330,15 +857,12 @@
       </div>
     </section>
 
-    <!-- Section 6: Installation Guide -->
     <section id="install" class="section-alt reveal" aria-labelledby="install-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Installation Guide</span>
           <h2 class="section-title" id="install-heading">How to Install ELWOIC on Android</h2>
-          <p class="section-subtitle">
-            Follow these steps to download and install <span class="mono">ELWOIC.apk</span> on your Android device.
-          </p>
+          <p class="section-subtitle">Follow these steps to download and install <span class="mono">ELWOIC.apk</span> on your Android device.</p>
         </div>
 
         <ol class="steps-list">
@@ -1356,38 +880,26 @@
       </div>
     </section>
 
-    <!-- Section 7: Future Updates -->
     <section id="updates" class="reveal" aria-labelledby="updates-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Future Updates</span>
           <h2 class="section-title" id="updates-heading">Staying Up to Date</h2>
-          <p class="section-subtitle">
-            Once installed, you do not need to repeatedly visit this download page to look for new versions.
-          </p>
+          <p class="section-subtitle">Once installed, you do not need to repeatedly visit this download page to look for new versions.</p>
         </div>
-
         <div class="updates-grid">
-          <div class="update-card">
-            <h3>Automatic Background Checks</h3>
-            <p>ELWOIC includes a background update-checking mechanism scheduled via WorkManager (configured for a 24-hour interval) that checks <span class="mono">elwoic.in/app/version.json</span> and notifies you when a newer release is published.</p>
-          </div>
-          <div class="update-card">
-            <h3>Manual Update Check in the App</h3>
-            <p>You can also check for updates anytime directly inside the app by tapping the <strong>Check for Update</strong> button. When a newer version is available, the app can download and validate the new APK before installation.</p>
-          </div>
+          <div class="update-card"><h3>Automatic Background Checks</h3><p>ELWOIC includes a background update-checking mechanism scheduled via WorkManager (configured for a 24-hour interval) that checks <span class="mono">elwoic.in/app/version.json</span> and notifies you when a newer release is published.</p></div>
+          <div class="update-card"><h3>Manual Update Check in the App</h3><p>You can also check for updates anytime directly inside the app by tapping the <strong>Check for Update</strong> button. When a newer version is available, the app can download and validate the new APK before installation.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- Section 8: FAQ -->
     <section id="faq" class="section-alt reveal" aria-labelledby="faq-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">FAQ</span>
           <h2 class="section-title" id="faq-heading">Frequently Asked Questions</h2>
         </div>
-
         <div class="faq-list">
           <details class="faq-item"><summary>Why is ELWOIC not available on Google Play Store?</summary><p class="faq-answer">ELWOIC is an independent, student-run, non-profit local weather observation and information initiative in Elamkulam, Malappuram, Kerala, and currently distributes its Android APK directly rather than through Google Play Store.</p></details>
           <details class="faq-item"><summary>Is this an official ELWOIC application?</summary><p class="faq-answer">Yes. This download page is part of <span class="mono">elwoic.in</span>, the APK is published to ELWOIC's official GitHub Release, and builds are signed using ELWOIC's permanent Android signing key.</p></details>
@@ -1403,15 +915,12 @@
     </section>
   </main>
 
-  <!-- Section 9: Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <h2 class="footer-title">ELWOIC</h2>
-          <p class="footer-text">
-            Elamkulam Local Weather Observation &amp; Information Centre — independent, student-run, non-profit local weather observation and information initiative in Elamkulam, Malappuram, Kerala.
-          </p>
+          <p class="footer-text">Elamkulam Local Weather Observation &amp; Information Centre — independent, student-run, non-profit local weather observation and information initiative in Elamkulam, Malappuram, Kerala.</p>
         </div>
         <div>
           <h2 class="footer-title">Official Links</h2>
@@ -1436,7 +945,6 @@
     </div>
   </footer>
 
-  <!-- Lightbox Image Viewer -->
   <div class="image-viewer" id="image-viewer" role="dialog" aria-modal="true" aria-label="ചിത്രം കാണുക" aria-hidden="true">
     <button class="image-viewer-close" id="image-viewer-close" type="button" aria-label="അടയ്ക്കുക">×</button>
     <div class="image-viewer-content">
@@ -1456,7 +964,6 @@
       const MANIFEST_URL = "https://elwoic.in/app/version.json";
       const ALLOWED_HOST = "github.com";
 
-      /* Scroll Reveal Animation */
       const revealItems = document.querySelectorAll(".reveal");
       if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(function (entries) {
@@ -1466,7 +973,7 @@
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.1 });
+        }, { threshold: 0.08 });
         revealItems.forEach(function (el) { observer.observe(el); });
       } else {
         revealItems.forEach(function (el) { el.classList.add("is-visible"); });
@@ -1588,7 +1095,6 @@
       });
       setLanguage("ml");
 
-      /* Lightbox Viewer */
       const imageViewer = document.getElementById("image-viewer");
       const viewerImage = document.getElementById("image-viewer-image");
       const viewerCaption = document.getElementById("image-viewer-caption");
@@ -1649,7 +1155,6 @@
         if (e.key === "ArrowRight") showViewerImage(activeImageIndex + 1);
       });
 
-      /* Copy SHA-256 */
       const copyBtn = document.getElementById("copy-sha256-btn");
       const shaEl = document.getElementById("sha256-value");
       if (copyBtn && shaEl) {
@@ -1666,7 +1171,6 @@
         });
       }
 
-      /* Live Manifest Hydration */
       function extractReleaseTagUrl(downloadUrl) {
         const match = downloadUrl.match(/^(https:\/\/github\.com\/[^/]+\/[^/]+)\/releases\/download\/([^/]+)\//);
         return match ? { url: match[1] + "/releases/tag/" + match[2], tag: match[2] } : null;
