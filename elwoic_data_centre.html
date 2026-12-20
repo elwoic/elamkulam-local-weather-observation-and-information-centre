@@ -1,369 +1,600 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ELWOIC | Admin Data Management Portal</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELWOIC App Telemetry Monitor</title>
+  <style>
+    :root {
+      --bg: #f3f7fb;
+      --surface: #ffffff;
+      --surface-subtle: #eef4fa;
+      --ink: #0f2537;
+      --ink-muted: #4c667c;
+      --accent: #1769aa;
+      --teal: #12827a;
+      --ok: #0f766e;
+      --warn: #b45309;
+      --err: #b91c1c;
+      --border: #d7e3ee;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(15, 37, 55, 0.06);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
 
-    <style>
-        :root {
-            --gov-navy: #1a237e;
-            --gov-blue-light: #e8eaf6;
-            --accent-gold: #ffab00;
-            --text-dark: #1e293b;
-            --text-muted: #64748b;
-            --border: #cbd5e1;
-            --white: #ffffff;
-            --bg-body: #f1f5f9;
-            --success: #15803d;
-            --danger: #b91c1c;
-            --info: #0369a1;
-        }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(23, 105, 170, 0.10), transparent 36%),
+        radial-gradient(circle at 92% 15%, rgba(18, 130, 122, 0.10), transparent 34%),
+        var(--bg);
+      min-height: 100vh;
+    }
 
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: 'Inter', sans-serif;
-            background: var(--bg-body);
-            color: var(--text-dark);
-            line-height: 1.5;
-        }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+    }
 
-        /* HEADER */
-        .gov-header {
-            background: var(--gov-navy);
-            color: white;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 4px solid var(--accent-gold);
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
-        }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
 
-        .gov-brand h1 { margin: 0; font-family: 'Merriweather', serif; font-size: 1.5rem; }
-        .gov-brand small { opacity: 0.8; font-size: 0.75rem; text-transform: uppercase; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-        .logout-btn {
-            background: rgba(255,255,255,0.1);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.3);
-            padding: 8px 16px;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .logout-btn:hover { background: var(--danger); }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #174f84, #12827a);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 8px 18px rgba(23, 105, 170, 0.22);
+    }
 
-        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
 
-        /* TABS */
-        .tab-nav {
-            display: flex;
-            gap: 4px;
-            background: #e2e8f0;
-            padding: 4px;
-            border-radius: 8px;
-            margin-bottom: 2rem;
-        }
-        .tab-btn {
-            flex: 1;
-            padding: 12px;
-            border: 0;
-            border-radius: 6px;
-            font-weight: 700;
-            cursor: pointer;
-            color: var(--text-muted);
-            background: transparent;
-            transition: 0.3s;
-        }
-        .tab-btn.active {
-            background: var(--white);
-            color: var(--gov-navy);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
 
-        /* SEARCH */
-        .search-box {
-            width: 100%;
-            padding: 14px;
-            border-radius: 8px;
-            border: 2px solid var(--border);
-            margin-bottom: 1.5rem;
-            font-size: 1rem;
-        }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
 
-        /* ACCORDION DATE SECTION */
-        .date-section {
-            background: white;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            margin-bottom: 1rem;
-            overflow: hidden;
-        }
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
 
-        .date-header {
-            background: var(--gov-blue-light);
-            padding: 12px 20px;
-            font-weight: 700;
-            color: var(--gov-navy);
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border);
-        }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+    .dot.ok { background: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16); }
+    .dot.err { background: #ef4444; box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.16); }
 
-        .date-content {
-            padding: 15px;
-            display: none; /* Hidden by default */
-        }
-        .date-content.open { display: block; }
+    button, select {
+      font: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
-        /* LOG CARDS */
-        .log-card {
-            background: #fff;
-            border: 1px solid #edf2f7;
-            border-radius: 6px;
-            margin-bottom: 8px;
-        }
+    button.primary {
+      background: linear-gradient(135deg, #174f84, #1769aa);
+      color: #fff;
+      border-color: transparent;
+    }
+    button:hover { filter: brightness(0.98); }
 
-        .log-header {
-            padding: 12px 15px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    .grid-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
 
-        .log-header:hover { background: #f8fafc; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
 
-        .log-type-tag {
-            font-size: 10px;
-            font-weight: 800;
-            padding: 2px 6px;
-            border-radius: 4px;
-            text-transform: uppercase;
-            margin-right: 8px;
-        }
-        .tag-bulk { background: #f3e5f5; color: #7b1fa2; }
-        .tag-info { background: #e1f5fe; color: #0288d1; }
-        .tag-weather { background: #f0fdf4; color: #166534; }
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
 
-        .log-body {
-            display: none;
-            padding: 15px;
-            border-top: 1px solid #edf2f7;
-            background: #fafafa;
-        }
-        .log-body.open { display: block; }
+    .kpi-val {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
 
-        /* DATA GRID */
-        .detail-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 10px;
-        }
-        .detail-item {
-            background: white;
-            padding: 10px;
-            border-radius: 4px;
-            border: 1px solid #eee;
-        }
-        .detail-label { font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
-        .detail-val { font-size: 13px; font-weight: 600; color: var(--text-dark); margin-top: 2px; }
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-family: var(--mono);
+    }
 
-        .malayalam-text { font-family: 'Inter', sans-serif; line-height: 1.6; color: #1e293b; }
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
 
-        .export-btn {
-            background: var(--success);
-            color: white;
-            border: 0;
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 11px;
-            cursor: pointer;
-        }
-    </style>
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    canvas {
+      width: 100%;
+      height: 240px;
+      display: block;
+      background: var(--surface-subtle);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .kv-list {
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .kv-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .kv-key { color: var(--ink-muted); }
+    .kv-val { font-family: var(--mono); font-size: 0.84rem; text-align: right; word-break: break-all; }
+
+    .banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: var(--err);
+      font-size: 0.9rem;
+    }
+    .banner.show { display: block; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      color: var(--ink-muted);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .mono { font-family: var(--mono); }
+
+    @media (max-width: 860px) {
+      .grid-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-main { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .grid-kpis { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">EL</div>
+        <div>
+          <h1>ELWOIC Android Telemetry Monitor</h1>
+          <p class="subtitle">Package <span class="mono">com.aistudio.elwoic.krmvqx</span> · Worker <span class="mono">elwoic-app-count</span></p>
+        </div>
+      </div>
 
-<header class="gov-header">
-    <div class="gov-brand">
-        <h1>ELWOIC Admin Centre</h1>
-        <small>Government of ELWOIC • Information Technology Cell</small>
-    </div>
-    <button class="logout-btn" onclick="logout()">Secure Logout</button>
-</header>
+      <div class="controls">
+        <div class="pill-status" id="status-pill">
+          <span class="dot" id="status-dot"></span>
+          <span id="status-text">Idle</span>
+        </div>
+        <select id="refresh-select" aria-label="Auto refresh interval">
+          <option value="0">Manual refresh</option>
+          <option value="30000">Every 30s</option>
+          <option value="60000" selected>Every 60s</option>
+          <option value="300000">Every 5m</option>
+        </select>
+        <button class="primary" id="refresh-btn" type="button">Refresh now</button>
+        <button id="export-btn" type="button">Export JSON</button>
+      </div>
+    </header>
 
-<div class="container">
-    <nav class="tab-nav">
-        <button id="btn-admin" class="tab-btn active" onclick="showTab('admin')">🛠️ Admin Logs</button>
-        <button id="btn-weather" class="tab-btn" onclick="showTab('weather')">🌤️ Weather Records</button>
-    </nav>
+    <div class="banner" id="error-banner" role="alert"></div>
 
-    <input type="text" id="globalSearch" class="search-box" placeholder="Search across all records...">
+    <section class="grid-kpis" aria-label="Key metrics">
+      <div class="card">
+        <div class="kpi-label">Total Installs</div>
+        <div class="kpi-val" id="kpi-total">—</div>
+        <div class="kpi-sub">stats:total</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Active Today (DAU)</div>
+        <div class="kpi-val" id="kpi-dau">—</div>
+        <div class="kpi-sub" id="kpi-date">YYYY-MM-DD</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">DAU / Total Ratio</div>
+        <div class="kpi-val" id="kpi-ratio">—</div>
+        <div class="kpi-sub">engagement snapshot</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Endpoint Latency</div>
+        <div class="kpi-val" id="kpi-latency">—</div>
+        <div class="kpi-sub" id="kpi-updated">never synced</div>
+      </div>
+    </section>
 
-    <div id="section-admin"></div>
-    <div id="section-weather" style="display:none;"></div>
-</div>
+    <section class="grid-main">
+      <div class="card">
+        <div class="card-head">
+          <h2>Session DAU History (Local Browser Log)</h2>
+          <span class="subtitle mono" id="history-count">0 samples</span>
+        </div>
+        <canvas id="dau-chart" width="640" height="240" aria-label="Daily active users trend"></canvas>
+      </div>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+      <div class="card">
+        <div class="card-head">
+          <h2>Worker &amp; Allowlist Diagnostics</h2>
+          <button id="clear-history-btn" type="button">Clear log</button>
+        </div>
+        <div class="kv-list">
+          <div class="kv-row">
+            <span class="kv-key">Endpoint</span>
+            <span class="kv-val">https://elwoic-app-count.bold-waterfall-0d01.workers.dev/stats</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">HTTP Status</span>
+            <span class="kv-val" id="diag-status">—</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">CORS Origin</span>
+            <span class="kv-val" id="diag-cors">—</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Page Origin</span>
+            <span class="kv-val" id="diag-origin">—</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Delta vs Previous</span>
+            <span class="kv-val" id="diag-delta">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-const config = {
-    apiKey: "AIzaSyALWX2l-9_6izgvt_JerJjTDbgNc5oT2VQ",
-    authDomain: "administration-protal.firebaseapp.com",
-    databaseURL: "https://administration-protal-default-rtdb.asia-southeast1.firebasedatabase.app"
-};
+    <section class="card">
+      <div class="card-head">
+        <h2>Recent Polls</h2>
+        <span class="subtitle">Persisted locally in <span class="mono">localStorage</span></span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Time (IST)</th>
+              <th>Date</th>
+              <th>Total Installs</th>
+              <th>Active Today</th>
+              <th>Latency</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <tr><td colspan="5" class="subtitle">No samples recorded yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
 
-const weatherConfig = {
-    apiKey: "AIzaSyALWX2l-9_6izgvt_JerJjTDbgNc5oT2VQ",
-    databaseURL: "https://report-20d26-default-rtdb.asia-southeast1.firebasedatabase.app"
-};
+  <script>
+    (function () {
+      const STATS_URL = "https://elwoic-app-count.bold-waterfall-0d01.workers.dev/stats";
+      const STORAGE_KEY = "elwoic_telemetry_samples_v1";
+      const MAX_SAMPLES = 48;
 
-const adminApp = initializeApp(config, "adminAuthApp");
-const weatherApp = initializeApp(weatherConfig, "weatherApp");
-const auth = getAuth(adminApp);
-const adminDb = getDatabase(adminApp);
-const weatherDb = getDatabase(weatherApp);
+      const els = {
+        dot: document.getElementById("status-dot"),
+        statusText: document.getElementById("status-text"),
+        banner: document.getElementById("error-banner"),
+        refreshBtn: document.getElementById("refresh-btn"),
+        refreshSelect: document.getElementById("refresh-select"),
+        exportBtn: document.getElementById("export-btn"),
+        clearBtn: document.getElementById("clear-history-btn"),
+        total: document.getElementById("kpi-total"),
+        dau: document.getElementById("kpi-dau"),
+        date: document.getElementById("kpi-date"),
+        ratio: document.getElementById("kpi-ratio"),
+        latency: document.getElementById("kpi-latency"),
+        updated: document.getElementById("kpi-updated"),
+        diagStatus: document.getElementById("diag-status"),
+        diagCors: document.getElementById("diag-cors"),
+        diagOrigin: document.getElementById("diag-origin"),
+        diagDelta: document.getElementById("diag-delta"),
+        historyCount: document.getElementById("history-count"),
+        tbody: document.getElementById("history-tbody"),
+        canvas: document.getElementById("dau-chart")
+      };
 
-/* AUTH MGT */
-onAuthStateChanged(auth, user => { if (!user) window.location.replace("data_login.html"); });
-window.logout = () => signOut(auth);
+      els.diagOrigin.textContent = window.location.origin || "file://";
 
-/* TAB LOGIC */
-window.showTab = (tab) => {
-    document.getElementById('section-admin').style.display = tab === 'admin' ? 'block' : 'none';
-    document.getElementById('section-weather').style.display = tab === 'weather' ? 'block' : 'none';
-    document.getElementById('btn-admin').classList.toggle('active', tab === 'admin');
-    document.getElementById('btn-weather').classList.toggle('active', tab === 'weather');
-};
+      function loadSamples() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          return Array.isArray(raw) ? raw : [];
+        } catch {
+          return [];
+        }
+      }
 
-/* DATA RENDERERS */
-onValue(ref(adminDb, "grant_history"), snap => {
-    const data = Object.values(snap.val() || {}).reverse();
-    renderGroupedLogs(data, "section-admin", "admin", "timestamp");
-});
+      function saveSamples(samples) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(samples.slice(-MAX_SAMPLES)));
+        } catch {}
+      }
 
-onValue(ref(weatherDb, "weather_logs"), snap => {
+      function setStatus(state, text) {
+        els.dot.className = "dot" + (state ? " " + state : "");
+        els.statusText.textContent = text;
+      }
 
-    const raw = snap.val() || {};
+      function showError(msg) {
+        els.banner.textContent = msg;
+        els.banner.classList.toggle("show", Boolean(msg));
+      }
 
-    let data = [];
+      function formatIstTime(ts) {
+        return new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        }).format(new Date(ts));
+      }
 
-    Object.values(raw).forEach(dayGroup => {
-        data.push(...Object.values(dayGroup));
-    });
+      function renderChart(samples) {
+        const ctx = els.canvas.getContext("2d");
+        const w = els.canvas.width;
+        const h = els.canvas.height;
+        ctx.clearRect(0, 0, w, h);
 
-    data.reverse();
+        const pad = { top: 22, right: 18, bottom: 30, left: 46 };
+        const plotW = w - pad.left - pad.right;
+        const plotH = h - pad.top - pad.bottom;
 
-    renderGroupedLogs(data, "section-weather", "weather", "timestamp_ist");
-});
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, pad.top);
+        ctx.lineTo(pad.left, pad.top + plotH);
+        ctx.lineTo(pad.left + plotW, pad.top + plotH);
+        ctx.stroke();
 
-function renderGroupedLogs(data, containerId, type, timeKey) {
-    const container = document.getElementById(containerId);
-    container.innerHTML = "";
-    const grouped = groupByDate(data, timeKey);
+        if (!samples.length) {
+          ctx.fillStyle = "#64748b";
+          ctx.font = "14px sans-serif";
+          ctx.fillText("Waiting for telemetry samples…", pad.left + 16, pad.top + plotH / 2);
+          return;
+        }
 
-    Object.keys(grouped).forEach(date => {
-        const section = document.createElement("div");
-        section.className = "date-section";
-        
-        section.innerHTML = `
-            <div class="date-header" onclick="this.nextElementSibling.classList.toggle('open')">
-                <span>📅 ${date} (${grouped[date].length} Records)</span>
-                <span>▼</span>
-            </div>
-            <div class="date-content">
-                ${grouped[date].map(item => type === 'admin' ? adminLogTemplate(item) : weatherLogTemplate(item)).join('')}
-            </div>
-        `;
-        container.appendChild(section);
-    });
-}
+        const values = samples.map((s) => Number(s.activeToday) || 0);
+        const maxVal = Math.max(5, ...values);
 
-function adminLogTemplate(item) {
-    let summary = item.data?.text || item.data?.manualUpdate?.text || "System Update";
-    return `
-        <div class="log-card">
-            <div class="log-header" onclick="this.nextElementSibling.classList.toggle('open')">
-                <div style="flex:1">
-                    <span class="log-type-tag tag-bulk">${item.type || 'Update'}</span>
-                    <span class="malayalam-text">${summary.substring(0, 60)}...</span>
-                </div>
-                <div style="font-size:12px; color:var(--text-muted)">${(item.timestamp||"").split(',')[1]}</div>
-            </div>
-            <div class="log-body">
-                <div class="detail-grid">
-                    ${createDetail("Full Message", summary, "malayalam-text")}
-                    ${createDetail("Timestamp", item.sortDate)}
-                    ${createDetail("Type", item.type)}
-                </div>
-            </div>
-        </div>`;
-}
+        ctx.fillStyle = "#4c667c";
+        ctx.font = "11px monospace";
+        ctx.fillText(String(maxVal), 10, pad.top + 8);
+        ctx.fillText("0", 22, pad.top + plotH);
 
-function weatherLogTemplate(w) {
-    return `
-        <div class="log-card">
-            <div class="log-header" onclick="this.nextElementSibling.classList.toggle('open')">
-                <div style="flex:1">
-                    <span class="log-type-tag tag-weather">WEATHER LOG</span>
-                    <span style="font-weight:700">${w.condition} • ${w.temp_c}°C</span>
-                </div>
-                <div style="font-size:12px; color:var(--text-muted)">${(w.timestamp_ist||"").split(',')[1]}</div>
-            </div>
-            <div class="log-body">
-                <div class="detail-grid">
-                    ${createDetail("Temp (Actual)", w.temp_c + "°C")}
-                    ${createDetail("Temp (Feels Like)", w.feels_like_c + "°C")}
-                    ${createDetail("Consensus Temp", w.consensus_temp + "°C")}
-                    ${createDetail("Humidity", w.humidity + "%")}
-                    ${createDetail("Consensus Humid", w.consensus_humidity + "%")}
-                    ${createDetail("AQI Value", w.aqi)}
-                    ${createDetail("AQI Status", w.aqi_status)}
-                    ${createDetail("PM 2.5", w.pm25)}
-                    ${createDetail("Wind Speed", w.wind_kmh + " km/h")}
-                    ${createDetail("Pressure", w.pressure_hpa + " hPa")}
-                    ${createDetail("Visibility", w.visibility_km + " km")}
-                    ${createDetail("IST Time", w.timestamp_ist)}
-                    ${createDetail("UTC Time", w.timestamp_utc)}
-                </div>
-            </div>
-        </div>`;
-}
+        ctx.strokeStyle = "#12827a";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        samples.forEach((s, i) => {
+          const x = pad.left + (samples.length === 1 ? plotW / 2 : (i / (samples.length - 1)) * plotW);
+          const y = pad.top + plotH - ((Number(s.activeToday) || 0) / maxVal) * plotH;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
 
-function createDetail(label, val, cls="") {
-    if(!val) return "";
-    return `<div class="detail-item"><div class="detail-label">${label}</div><div class="detail-val ${cls}">${val}</div></div>`;
-}
+        ctx.fillStyle = "#1769aa";
+        samples.forEach((s, i) => {
+          const x = pad.left + (samples.length === 1 ? plotW / 2 : (i / (samples.length - 1)) * plotW);
+          const y = pad.top + plotH - ((Number(s.activeToday) || 0) / maxVal) * plotH;
+          ctx.beginPath();
+          ctx.arc(x, y, 4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
 
-function groupByDate(arr, key) {
-    return arr.reduce((groups, item) => {
-        const val = item[key] || "Unknown Date";
-        const date = val.split(',')[0];
-        if (!groups[date]) groups[date] = [];
-        groups[date].push(item);
-        return groups;
-    }, {});
-}
+      function renderSamples(samples) {
+        els.historyCount.textContent = `${samples.length} sample${samples.length === 1 ? "" : "s"}`;
+        renderChart(samples);
 
-/* SEARCH */
-document.getElementById("globalSearch").oninput = (e) => {
-    const term = e.target.value.toLowerCase();
-    document.querySelectorAll(".log-card").forEach(card => {
-        const isMatch = card.innerText.toLowerCase().includes(term);
-        card.style.display = isMatch ? "block" : "none";
-        // Auto-open parent date section if match found
-        if(isMatch) card.closest('.date-content').classList.add('open');
-    });
-};
-</script>
+        if (!samples.length) {
+          els.tbody.innerHTML = '<tr><td colspan="5" class="subtitle">No samples recorded yet.</td></tr>';
+          return;
+        }
 
+        const latest = samples[samples.length - 1];
+        const prev = samples.length > 1 ? samples[samples.length - 2] : null;
+        const totalNum = Number(latest.totalInstalls) || 0;
+        const dauNum = Number(latest.activeToday) || 0;
+
+        els.total.textContent = totalNum.toLocaleString();
+        els.dau.textContent = dauNum.toLocaleString();
+        els.date.textContent = latest.date || "—";
+        els.ratio.textContent = totalNum > 0 ? `${((dauNum / totalNum) * 100).toFixed(1)}%` : "0.0%";
+        els.latency.textContent = `${Math.round(latest.latencyMs)} ms`;
+        els.updated.textContent = `synced ${formatIstTime(latest.ts)} IST`;
+
+        if (prev) {
+          const dTotal = totalNum - (Number(prev.totalInstalls) || 0);
+          const dDau = dauNum - (Number(prev.activeToday) || 0);
+          els.diagDelta.textContent = `total ${dTotal >= 0 ? "+" : ""}${dTotal}, dau ${dDau >= 0 ? "+" : ""}${dDau}`;
+        } else {
+          els.diagDelta.textContent = "baseline";
+        }
+
+        els.tbody.innerHTML = samples
+          .slice()
+          .reverse()
+          .slice(0, 12)
+          .map((s) => `
+            <tr>
+              <td class="mono">${formatIstTime(s.ts)}</td>
+              <td class="mono">${s.date || "—"}</td>
+              <td>${Number(s.totalInstalls || 0).toLocaleString()}</td>
+              <td>${Number(s.activeToday || 0).toLocaleString()}</td>
+              <td class="mono">${Math.round(s.latencyMs || 0)} ms</td>
+            </tr>
+          `)
+          .join("");
+      }
+
+      async function fetchStats() {
+        setStatus("", "Syncing…");
+        showError("");
+        const t0 = performance.now();
+
+        try {
+          const res = await fetch(STATS_URL, { cache: "no-store" });
+          const latencyMs = performance.now() - t0;
+          els.diagStatus.textContent = `${res.status} ${res.statusText}`;
+          els.diagCors.textContent = res.headers.get("access-control-allow-origin") || "(none)";
+
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(data.error || `HTTP ${res.status} from telemetry worker`);
+          }
+
+          const samples = loadSamples();
+          samples.push({
+            ts: Date.now(),
+            date: data.date || new Date().toISOString().slice(0, 10),
+            totalInstalls: Number(data.totalInstalls) || 0,
+            activeToday: Number(data.activeToday) || 0,
+            latencyMs
+          });
+          saveSamples(samples);
+          renderSamples(samples);
+          setStatus("ok", "Online");
+        } catch (err) {
+          setStatus("err", "Blocked / Offline");
+          showError(
+            `${err.message}. Note: /stats requires an allowlisted Origin/Referer (such as https://elwoic.in) in ALLOWED_ORIGINS.`
+          );
+        }
+      }
+
+      let timer = null;
+      function resetTimer() {
+        if (timer) clearInterval(timer);
+        const ms = Number(els.refreshSelect.value) || 0;
+        if (ms > 0) timer = setInterval(fetchStats, ms);
+      }
+
+      els.refreshBtn.addEventListener("click", fetchStats);
+      els.refreshSelect.addEventListener("change", resetTimer);
+      els.clearBtn.addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        renderSamples([]);
+      });
+      els.exportBtn.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(loadSamples(), null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `elwoic-telemetry-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      renderSamples(loadSamples());
+      fetchStats();
+      resetTimer();
+    })();
+  </script>
 </body>
 </html>
