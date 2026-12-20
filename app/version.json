@@ -1,9 +1,9 @@
 {
-  "version": "1.2.2",
-  "versionCode": 8,
-  "downloadUrl": "https://github.com/elwoic/elamkulam-local-weather-observation-and-information-centre/releases/download/v1.2.2/ELWOIC.apk",
-  "updateMessage": "ELWOIC v1.2.2 maintenance release — stability checks and update verification.",
+  "version": "1.2.3",
+  "versionCode": 9,
+  "downloadUrl": "https://github.com/elwoic/elamkulam-local-weather-observation-and-information-centre/releases/download/v1.2.3/ELWOIC.apk",
+  "updateMessage": "ELWOIC v1.2.3 . ELWOIC (Elamkulam Local Weather Observation & Information Centre) provides real-time local weather observations, forecasts, air quality information, and weather alerts for Elamkulam and surrounding areas. Stay informed with reliable weather updates and essential environmental information, all in one place.",
   "forceUpdate": false,
-  "sha256": "761c70a7d15537fe6ef903d20b1929f63de932ae9eff454fdfd8f920b460d4b7",
+  "sha256": "1c201fc814c321a4cafffc564d6e370a67446dade6ec1de42195286f768429ba",
   "fileSizeBytes": 47
 }
