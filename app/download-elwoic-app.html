@@ -19,127 +19,123 @@
 
   <style>
     :root {
-      --bg-canvas: linear-gradient(180deg, #eef6ff 0%, #f7fbff 42%, #f2f9f7 100%);
-      --surface-card: rgba(255, 255, 255, 0.88);
-      --surface-solid: #ffffff;
-      --surface-subtle: #f1f7fd;
-      --text-primary: #0f2537;
-      --text-secondary: #3e586e;
-      --text-muted: #5d778d;
-      --accent-blue: #0284c7;
-      --accent-indigo: #2563eb;
-      --accent-teal: #0d9488;
-      --gradient-primary: linear-gradient(135deg, #0284c7 0%, #2563eb 55%, #0d9488 100%);
-      --gradient-soft-banner: linear-gradient(135deg, rgba(2, 132, 199, 0.10) 0%, rgba(13, 148, 136, 0.10) 100%);
-      --gradient-hero-glow: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.22), transparent 55%),
-                            radial-gradient(circle at 15% 80%, rgba(45, 212, 191, 0.18), transparent 55%);
-      --border-light: rgba(15, 37, 55, 0.09);
-      --border-strong: rgba(2, 132, 199, 0.22);
-      --shadow-sm: 0 4px 16px rgba(15, 37, 55, 0.05);
-      --shadow-md: 0 14px 36px rgba(15, 52, 86, 0.08);
-      --shadow-cta: 0 12px 26px rgba(2, 132, 199, 0.28);
-      --radius-sm: 12px;
-      --radius-md: 18px;
-      --radius-lg: 24px;
+      /* High-trust Institutional Palette (Google / Play Store / Civic Portal inspired) */
+      --bg-page: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-surface-muted: #f8fafc;
+      --bg-hero: linear-gradient(160deg, #0b2545 0%, #133b6c 52%, #0f4c5c 100%);
+      --bg-strip: #081c36;
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --text-on-dark: #f8fafc;
+      --text-on-dark-muted: #cbd5e1;
+
+      --brand-navy: #0b2545;
+      --brand-blue: #1a56db;
+      --brand-blue-hover: #1e40af;
+      --trust-green: #059669;
+      --trust-green-bg: #ecfdf5;
+      --trust-green-border: #a7f3d0;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.1);
+      --shadow-lg: 0 24px 60px rgba(11, 37, 69, 0.22);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
       --radius-pill: 999px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       font-family: var(--font-sans);
       color: var(--text-primary);
-      background: var(--bg-canvas);
-      background-attachment: fixed;
-      line-height: 1.6;
+      background: var(--bg-page);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: var(--accent-indigo);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    a:focus-visible,
-    button:focus-visible,
-    summary:focus-visible {
-      outline: 3px solid rgba(2, 132, 199, 0.45);
+    a { color: var(--brand-blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid rgba(26, 86, 219, 0.45);
       outline-offset: 2px;
     }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
-    section {
-      padding: 36px 0;
-    }
+    .mono { font-family: var(--font-mono); font-size: 0.88em; }
 
-    .section-header {
-      margin-bottom: 22px;
-    }
-
-    .section-eyebrow {
-      display: inline-block;
+    /* =====================================================
+       TOP OFFICIAL DOMAIN VERIFICATION STRIP
+       ===================================================== */
+    .official-strip {
+      background: var(--bg-strip);
+      color: var(--text-on-dark-muted);
       font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-blue);
-      margin-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-
-    .section-title {
-      margin: 0 0 8px;
-      font-size: clamp(1.45rem, 2.6vw, 1.95rem);
-      font-weight: 750;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
+    .official-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 36px;
+      flex-wrap: wrap;
+      padding: 6px 0;
     }
-
-    .section-subtitle {
-      margin: 0;
-      color: var(--text-secondary);
-      max-width: 68ch;
-      font-size: 0.98rem;
+    .official-strip-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
     }
-
-    .card {
-      background: var(--surface-card);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      padding: 24px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    .strip-lock {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      font-size: 0.7rem;
     }
+    .official-strip strong { color: #ffffff; font-weight: 600; }
 
-    /* Header */
+    /* =====================================================
+       STICKY HEADER
+       ===================================================== */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-light);
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xs);
     }
-
     .header-inner {
       display: flex;
       align-items: center;
@@ -147,219 +143,248 @@
       gap: 16px;
       min-height: 68px;
     }
-
     .brand-mark {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      color: var(--text-primary);
-      font-weight: 700;
-      font-size: 1rem;
+      gap: 12px;
+      color: var(--brand-navy);
       text-decoration: none;
     }
-
-    .brand-mark:hover {
-      text-decoration: none;
-    }
-
-    .brand-badge {
-      width: 36px;
-      height: 36px;
+    .brand-mark:hover { text-decoration: none; }
+    .brand-logo-slot {
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
-      background: var(--gradient-primary);
+      background: var(--brand-navy);
       color: #ffffff;
       display: grid;
       place-items: center;
       font-weight: 800;
       font-size: 0.95rem;
-      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.22);
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(11, 37, 69, 0.12);
     }
+    .brand-logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+      display: block;
+    }
+    .brand-logo-slot.has-image .brand-fallback { display: none; }
+    .brand-text-wrap { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-name { font-size: 1.02rem; font-weight: 800; letter-spacing: 0.03em; color: var(--brand-navy); }
+    .brand-sub { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.02em; }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
-      font-size: 0.92rem;
-      font-weight: 550;
-      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 0.88rem;
+      font-weight: 600;
     }
-
     .nav-links a {
       color: var(--text-secondary);
+      transition: color 0.15s ease;
     }
-
-    .nav-links a:hover {
-      color: var(--accent-blue);
-      text-decoration: none;
-    }
+    .nav-links a:hover { color: var(--brand-blue); text-decoration: none; }
 
     .language-toggle {
       flex-shrink: 0;
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius-pill);
-      padding: 8px 14px;
-      background: var(--surface-solid);
-      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 7px 14px;
+      background: #ffffff;
+      color: var(--brand-navy);
       font: inherit;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-
     .language-toggle:hover {
-      background: var(--surface-subtle);
+      background: var(--bg-surface-muted);
+      border-color: var(--brand-navy);
     }
 
-    @media (max-width: 640px) {
-      .header-inner {
-        min-height: 60px;
-      }
-
-      .language-toggle {
-        margin-left: auto;
-      }
-    }
-
-    /* Section 1: Hero */
+    /* =====================================================
+       HERO SECTION — AUTHORITATIVE DARK NAVY
+       ===================================================== */
     .hero-section {
-      padding-top: 28px;
-      padding-bottom: 32px;
-    }
-
-    .hero-card {
       position: relative;
+      background: var(--bg-hero);
+      color: var(--text-on-dark);
+      padding: 52px 0 60px;
       overflow: hidden;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 249, 255, 0.92) 55%, rgba(240, 253, 250, 0.92) 100%);
-      border: 1px solid var(--border-strong);
-      border-radius: 28px;
-      box-shadow: var(--shadow-md);
-      padding: clamp(24px, 4vw, 44px);
     }
-
-    .hero-card::before {
+    /* Background Image Slot for Hero Watermark / Aerial / Weather Graphic */
+    .hero-bg-slot {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      overflow: hidden;
+    }
+    .hero-bg-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: luminosity;
+    }
+    .hero-section::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: var(--gradient-hero-glow);
+      background-image:
+        radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.22), transparent 44%),
+        radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.18), transparent 42%);
       pointer-events: none;
     }
 
     .hero-grid {
       position: relative;
+      z-index: 2;
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
-      gap: 32px;
+      grid-template-columns: minmax(0, 1.32fr) minmax(290px, 0.82fr);
+      gap: 44px;
       align-items: center;
     }
 
     .app-identity {
       display: flex;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 18px;
+      gap: 20px;
+      margin-bottom: 22px;
     }
-
     .app-icon-box {
-      width: 72px;
-      height: 72px;
-      flex-shrink: 0;
+      width: 84px;
+      height: 84px;
       border-radius: 20px;
-      background: var(--gradient-primary);
-      color: #ffffff;
+      background: #ffffff;
+      color: var(--brand-navy);
       display: grid;
       place-items: center;
-      box-shadow: var(--shadow-cta);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      border: 2px solid rgba(255, 255, 255, 0.9);
       overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      flex-shrink: 0;
     }
-
-    .app-icon-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .app-icon-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
+      gap: 8px;
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
-      background: var(--gradient-soft-banner);
-      border: 1px solid rgba(2, 132, 199, 0.22);
-      color: #0369a1;
-      font-size: 0.78rem;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      color: #6ee7b7;
+      font-size: 0.76rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse-ring 2.2s infinite;
+    }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
     }
 
     .hero-title {
       margin: 0;
-      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+      font-size: clamp(2rem, 3.8vw, 2.85rem);
       font-weight: 800;
       letter-spacing: -0.025em;
-      line-height: 1.15;
+      line-height: 1.12;
+      color: #ffffff;
     }
-
     .hero-lead {
-      margin: 0 0 20px;
+      margin: 0 0 24px;
       font-size: 1.04rem;
-      color: var(--text-secondary);
+      color: var(--text-on-dark-muted);
       max-width: 58ch;
+      line-height: 1.72;
     }
+    .hero-lead strong { color: #ffffff; font-weight: 600; }
 
-    .meta-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
+    /* Play Store–style Metrics Bar */
+    .play-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      margin-bottom: 26px;
+      backdrop-filter: blur(8px);
     }
-
     .meta-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-solid);
-      border: 1px solid var(--border-light);
+      padding: 12px 16px;
       font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      box-shadow: 0 2px 6px rgba(15, 37, 55, 0.03);
+      font-weight: 700;
+      color: #ffffff;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
     }
+    .meta-chip:last-child { border-right: none; }
 
     .cta-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 14px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-
     .btn-download {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      min-height: 52px;
-      padding: 13px 26px;
-      border-radius: var(--radius-pill);
-      background: var(--gradient-primary);
-      color: #ffffff;
+      min-height: 54px;
+      padding: 14px 30px;
+      border-radius: var(--radius-md);
+      background: #10b981;
+      color: #052e16;
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
       text-decoration: none;
-      box-shadow: var(--shadow-cta);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.35);
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
-
+    .btn-download::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transform: skewX(-20deg);
+      animation: btn-shimmer 4.5s infinite;
+    }
+    @keyframes btn-shimmer {
+      0%, 70% { left: -120%; }
+      100% { left: 160%; }
+    }
     .btn-download:hover {
       text-decoration: none;
+      background: #34d399;
       transform: translateY(-2px);
-      filter: brightness(1.04);
-      box-shadow: 0 15px 30px rgba(2, 132, 199, 0.34);
+      box-shadow: 0 14px 32px rgba(16, 185, 129, 0.45);
     }
 
     .btn-secondary {
@@ -367,510 +392,412 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      min-height: 48px;
-      padding: 11px 20px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-solid);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
+      min-height: 54px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
       font-size: 0.92rem;
-      font-weight: 650;
+      font-weight: 600;
       text-decoration: none;
       transition: background 0.16s ease, border-color 0.16s ease;
     }
-
     .btn-secondary:hover {
-      background: var(--surface-subtle);
-      border-color: var(--accent-blue);
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.45);
       text-decoration: none;
     }
 
     .download-note {
       margin: 0;
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      font-size: 0.84rem;
+      color: var(--text-on-dark-muted);
     }
 
+    /* Trust Strip inside Hero */
     .download-trust {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 18px;
+      gap: 12px;
+      margin-top: 22px;
     }
-
     .trust-item {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 12px;
-      border: 1px solid rgba(13, 148, 136, 0.2);
+      padding: 12px 14px;
       border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
-
     .trust-icon {
       display: grid;
       place-items: center;
-      width: 26px;
-      height: 26px;
-      flex: 0 0 26px;
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
       border-radius: 50%;
-      background: rgba(13, 148, 136, 0.12);
-      color: #0f766e;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      font-size: 0.78rem;
       font-weight: 800;
     }
+    .trust-item strong { display: block; font-size: 0.82rem; color: #ffffff; line-height: 1.3; }
+    .trust-item small { display: block; margin-top: 3px; color: var(--text-on-dark-muted); font-size: 0.74rem; line-height: 1.4; }
+    .trust-item a { color: #7dd3fc; text-decoration: underline; }
 
-    .trust-item strong,
-    .trust-item small {
-      display: block;
-    }
-
-    .trust-item strong {
-      font-size: 0.82rem;
-      line-height: 1.35;
-    }
-
-    .trust-item small {
-      margin-top: 3px;
-      color: var(--text-muted);
-      font-size: 0.75rem;
-      line-height: 1.4;
-    }
-
-    @media (max-width: 640px) {
-      .download-trust {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Hero Preview Frame */
+    /* Hero Device Frame */
     .hero-preview-frame {
-      background: linear-gradient(160deg, #ffffff 0%, #e8f4ff 100%);
-      border: 1px solid rgba(2, 132, 199, 0.2);
+      position: relative;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 26px;
-      padding: 14px;
-      box-shadow: var(--shadow-md);
+      padding: 12px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(10px);
     }
-
     .phone-screen-slot {
       position: relative;
-      min-height: 330px;
+      min-height: 360px;
       border-radius: 18px;
-      background: linear-gradient(180deg, #f8fcff 0%, #eaf5ff 100%);
-      border: 1.5px dashed rgba(2, 132, 199, 0.35);
+      background: #0f253e;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 20px;
+      padding: 16px;
       overflow: hidden;
     }
-
     .phone-screen-slot img {
       width: 100%;
       height: 100%;
-      max-height: 360px;
+      max-height: 390px;
       object-fit: cover;
       border-radius: 14px;
       display: block;
+      cursor: zoom-in;
+      transition: transform 0.3s ease;
     }
+    .phone-screen-slot img:hover { transform: scale(1.02); }
 
     .placeholder-badge {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: var(--radius-pill);
-      background: rgba(2, 132, 199, 0.12);
-      color: #0369a1;
-      font-size: 0.75rem;
+      background: rgba(26, 86, 219, 0.12);
+      color: var(--brand-blue);
+      font-size: 0.72rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-
-    .placeholder-title {
-      margin: 0 0 6px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .placeholder-desc {
-      margin: 0;
-      font-size: 0.83rem;
-      color: var(--text-secondary);
-      max-width: 28ch;
-    }
-
+    .placeholder-title { margin: 0 0 4px; font-size: 0.94rem; font-weight: 700; color: var(--text-primary); }
+    .placeholder-desc { margin: 0; font-size: 0.82rem; color: var(--text-muted); max-width: 28ch; }
     .placeholder-path {
-      margin-top: 10px;
+      margin-top: 8px;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.8);
-      padding: 3px 8px;
+      background: var(--bg-surface-muted);
+      padding: 2px 8px;
       border-radius: 6px;
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--border-subtle);
+    }
+    .phone-screen-slot .placeholder-title { color: #ffffff; }
+    .phone-screen-slot .placeholder-desc { color: var(--text-on-dark-muted); }
+
+    /* =====================================================
+       OFFICIAL IDENTITY & BRAND ASSET BAR (LOGO / MASCOT / BADGES)
+       ===================================================== */
+    .identity-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 18px 0;
+    }
+    .identity-bar-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .identity-bar-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+    .brand-art-rail {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-art-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px 7px 8px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-muted);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .brand-art-item:hover { border-color: var(--brand-blue); transform: translateY(-1px); }
+    .brand-art-item img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+    }
+    .brand-art-item strong { display: block; font-size: 0.78rem; color: var(--brand-navy); line-height: 1.2; }
+    .brand-art-item small { display: block; font-size: 0.65rem; font-family: var(--font-mono); color: var(--text-muted); }
+
+    /* =====================================================
+       GENERAL SECTIONS
+       ===================================================== */
+    section { padding: 52px 0; position: relative; }
+    .section-alt { background: #ffffff; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+
+    .section-header { margin-bottom: 28px; }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--brand-blue);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--brand-navy);
+    }
+    .section-subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      max-width: 72ch;
+      font-size: 0.98rem;
     }
 
-    /* Section 2: About & Screenshot Gallery */
-    .about-grid {
+    /* Mascot Spotlight Card (Optional Brand Slot) */
+    .mascot-banner {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 22px;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+      padding: 20px 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #f0f7ff 0%, #f0fdf9 100%);
+      border: 1px solid #d5e6f7;
+      margin-top: 24px;
     }
+    .mascot-slot-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .mascot-slot-box img { width: 100%; height: 100%; object-fit: contain; }
+    .mascot-banner h3 { margin: 0 0 4px; font-size: 1rem; color: var(--brand-navy); }
+    .mascot-banner p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
 
+    /* Screenshot Gallery */
     .screenshot-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 8px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
     }
-
     .screenshot-slot {
-      min-height: 270px;
       border-radius: var(--radius-md);
-      background: linear-gradient(180deg, #ffffff 0%, #f1f8ff 100%);
-      border: 1.5px dashed rgba(13, 148, 136, 0.35);
-      padding: 16px;
+      background: var(--bg-surface-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-
+    .screenshot-slot:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
     .screenshot-slot img {
       width: 100%;
       height: 260px;
       object-fit: cover;
       border-radius: var(--radius-sm);
       display: block;
-    }
-
-    .phone-screen-slot img,
-    .screenshot-slot img {
       cursor: zoom-in;
     }
 
-    .image-viewer {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(5, 16, 28, 0.92);
-    }
-
-    .image-viewer.is-open {
-      display: flex;
-    }
-
-    .image-viewer-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      width: min(100%, 1000px);
-      max-height: 100%;
-    }
-
-    .image-viewer img {
-      display: block;
-      max-width: 100%;
-      max-height: calc(100vh - 150px);
-      object-fit: contain;
-      border-radius: 12px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    .image-viewer-caption {
-      margin: 0;
-      color: #ffffff;
-      text-align: center;
-      font-size: 0.92rem;
-    }
-
-    .image-viewer-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .image-viewer-controls button,
-    .image-viewer-controls a {
-      min-height: 42px;
-      padding: 9px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: var(--radius-pill);
-      background: #ffffff;
-      color: var(--text-primary);
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .image-viewer-controls button:hover,
-    .image-viewer-controls a:hover {
-      background: #eaf5ff;
-      text-decoration: none;
-    }
-
-    .image-viewer-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 46px;
-      height: 46px;
-      padding: 0 !important;
-      font-size: 1.5rem !important;
-      line-height: 1;
-    }
-
-    /* Section 3: Specs Grid */
+    /* Specs Grid */
     .specs-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
     }
-
     .spec-item {
-      background: var(--surface-solid);
-      border: 1px solid var(--border-light);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--brand-navy);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
-      box-shadow: 0 2px 10px rgba(15, 37, 55, 0.03);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-
+    .spec-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
     .spec-label {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
       margin-bottom: 6px;
     }
+    .spec-value { font-size: 0.98rem; font-weight: 700; color: var(--brand-navy); word-break: break-word; }
 
-    .spec-value {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      word-break: break-word;
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-size: 0.88em;
-    }
-
-    /* Section 4: Distribution Architecture */
+    /* Distribution Architecture */
     .dist-layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: 22px;
+      gap: 24px;
       align-items: start;
     }
-
-    .two-part-cards {
-      display: grid;
-      gap: 16px;
-    }
-
+    .two-part-cards { display: grid; gap: 16px; }
     .part-card {
-      background: var(--surface-solid);
-      border: 1px solid var(--border-light);
-      border-left: 4px solid var(--accent-blue);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--brand-blue);
       border-radius: var(--radius-md);
-      padding: 18px 20px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-xs);
     }
-
-    .part-card.teal-accent {
-      border-left-color: var(--accent-teal);
-    }
-
-    .part-card h3 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
-      color: var(--text-primary);
-    }
-
-    .part-card p {
-      margin: 0;
-      font-size: 0.93rem;
-      color: var(--text-secondary);
-    }
+    .part-card.teal-accent { border-left-color: var(--trust-green); }
+    .part-card h3 { margin: 0 0 8px; font-size: 1.04rem; color: var(--brand-navy); }
+    .part-card p { margin: 0; font-size: 0.93rem; color: var(--text-secondary); }
 
     .flow-diagram {
-      background: linear-gradient(180deg, #ffffff 0%, #f4faff 100%);
+      background: var(--bg-surface-muted);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 22px;
+      padding: 24px;
     }
-
-    .flow-diagram h3 {
-      margin: 0 0 14px;
-      font-size: 1.05rem;
-      color: var(--text-primary);
-    }
-
-    .flow-steps {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .flow-diagram h3 { margin: 0 0 16px; font-size: 1.04rem; color: var(--brand-navy); }
+    .flow-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
     .flow-node {
-      background: var(--surface-solid);
-      border: 1px solid var(--border-light);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      font-size: 0.91rem;
+      padding: 11px 14px;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--text-primary);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      box-shadow: var(--shadow-xs);
     }
-
     .flow-tag {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: var(--radius-pill);
-      background: var(--surface-subtle);
-      color: var(--accent-blue);
+      background: #eff6ff;
+      color: var(--brand-blue);
       white-space: nowrap;
     }
+    .flow-tag.gh { background: #f1f5f9; color: #0f172a; }
+    .flow-tag.os { background: var(--trust-green-bg); color: var(--trust-green); }
+    .flow-arrow { text-align: center; color: var(--brand-blue); font-weight: 800; line-height: 1; }
 
-    .flow-tag.gh {
-      background: rgba(37, 99, 235, 0.1);
-      color: var(--accent-indigo);
+    /* Security Section */
+    .transparency-banner {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid #d97706;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      font-size: 0.93rem;
+      color: var(--amber-text);
     }
-
-    .flow-tag.os {
-      background: rgba(13, 148, 136, 0.12);
-      color: var(--accent-teal);
-    }
-
-    .flow-arrow {
-      text-align: center;
-      color: var(--accent-blue);
-      font-weight: 700;
-      font-size: 0.95rem;
-      line-height: 1;
-      user-select: none;
-    }
-
-    /* Section 5: Security & Checksum */
     .security-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
-
     .security-item {
-      background: var(--surface-solid);
-      border: 1px solid var(--border-light);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-xs);
     }
-
-    .security-item h3 {
-      margin: 0 0 6px;
-      font-size: 1rem;
-    }
-
-    .security-item p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-    }
-
-    .transparency-banner {
-      background: var(--gradient-soft-banner);
-      border: 1px solid rgba(2, 132, 199, 0.22);
-      border-radius: var(--radius-md);
-      padding: 16px 20px;
-      margin-bottom: 18px;
-      font-size: 0.92rem;
-      color: var(--text-primary);
-    }
+    .security-item h3 { margin: 0 0 6px; font-size: 1rem; color: var(--brand-navy); }
+    .security-item p { margin: 0; font-size: 0.92rem; color: var(--text-secondary); }
 
     details.tech-drawer {
-      background: var(--surface-solid);
-      border: 1px solid var(--border-light);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-md);
-      padding: 16px 20px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-xs);
     }
-
     details.tech-drawer summary {
       cursor: pointer;
       font-weight: 700;
       font-size: 0.98rem;
-      color: var(--text-primary);
+      color: var(--brand-navy);
       list-style: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-
-    details.tech-drawer summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .checksum-box {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-light);
-    }
-
+    details.tech-drawer summary::-webkit-details-marker { display: none; }
+    .checksum-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-subtle); }
     .checksum-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-light);
+      background: #0f172a;
+      color: #e2e8f0;
       border-radius: var(--radius-sm);
-      padding: 12px 14px;
+      padding: 14px 16px;
       margin: 10px 0;
       flex-wrap: wrap;
     }
-
-    .checksum-code {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      word-break: break-all;
-      color: var(--text-primary);
-    }
-
+    .checksum-code { font-family: var(--font-mono); font-size: 0.84rem; word-break: break-all; color: #6ee7b7; }
     .btn-copy {
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-solid);
-      color: var(--accent-blue);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #1e293b;
+      color: #ffffff;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       cursor: pointer;
       transition: background 0.15s ease;
     }
+    .btn-copy:hover { background: #334155; }
 
-    .btn-copy:hover {
-      background: #e0f2fe;
-    }
-
-    /* Section 6: Installation Steps */
+    /* Install Steps */
     .steps-list {
       list-style: none;
       margin: 0;
@@ -879,218 +806,208 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
-
     .step-card {
-      background: var(--surface-solid);
-      border: 1px solid var(--border-light);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 18px;
+      padding: 18px 20px;
       display: flex;
       gap: 14px;
       align-items: flex-start;
+      box-shadow: var(--shadow-xs);
     }
-
     .step-num {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       flex-shrink: 0;
-      border-radius: 50%;
-      background: var(--gradient-primary);
+      border-radius: 10px;
+      background: var(--brand-navy);
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       display: grid;
       place-items: center;
     }
-
-    .step-card h3 {
-      margin: 0 0 4px;
-      font-size: 0.98rem;
-    }
-
-    .step-card p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
+    .step-card h3 { margin: 0 0 4px; font-size: 0.98rem; color: var(--brand-navy); }
+    .step-card p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
 
     .install-callout {
-      margin-top: 16px;
-      background: linear-gradient(135deg, #fffbeb 0%, #f0f9ff 100%);
-      border: 1px solid rgba(2, 132, 199, 0.22);
+      margin-top: 18px;
+      background: var(--trust-green-bg);
+      border: 1px solid var(--trust-green-border);
+      border-left: 4px solid var(--trust-green);
       border-radius: var(--radius-md);
       padding: 16px 20px;
       font-size: 0.92rem;
-      color: var(--text-secondary);
+      color: #064e3b;
     }
 
-    /* Section 7: Future Updates */
-    .updates-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
+    /* Updates */
+    .updates-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .update-card {
-      background: var(--surface-solid);
-      border: 1px solid var(--border-light);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-xs);
     }
+    .update-card h3 { margin: 0 0 8px; font-size: 1.04rem; color: var(--brand-navy); }
+    .update-card p { margin: 0; font-size: 0.93rem; color: var(--text-secondary); }
 
-    .update-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.04rem;
-    }
-
-    .update-card p {
-      margin: 0;
-      font-size: 0.93rem;
-      color: var(--text-secondary);
-    }
-
-    /* Section 8: FAQ */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
     details.faq-item {
-      background: var(--surface-solid);
-      border: 1px solid var(--border-light);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 16px 20px;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.18s ease;
     }
-
+    details.faq-item[open] { border-color: var(--brand-blue); }
     details.faq-item summary {
       cursor: pointer;
       font-weight: 700;
       font-size: 0.98rem;
-      color: var(--text-primary);
+      color: var(--brand-navy);
       list-style: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
-
-    details.faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
+    details.faq-item summary::-webkit-details-marker { display: none; }
     details.faq-item summary::after {
       content: "+";
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 600;
-      color: var(--accent-blue);
+      color: var(--brand-blue);
       flex-shrink: 0;
     }
-
-    details.faq-item[open] summary::after {
-      content: "−";
-    }
-
+    details.faq-item[open] summary::after { content: "−"; }
     .faq-answer {
       margin: 12px 0 0;
       padding-top: 12px;
-      border-top: 1px solid var(--border-light);
+      border-top: 1px solid var(--border-subtle);
       font-size: 0.93rem;
       color: var(--text-secondary);
     }
 
-    /* Section 9: Footer */
+    /* Footer */
     .site-footer {
-      margin-top: 32px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, #e7f3fc 100%);
-      border-top: 1px solid var(--border-light);
-      padding: 36px 0 28px;
+      background: var(--bg-strip);
+      color: var(--text-on-dark-muted);
+      padding: 44px 0 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
-
     .footer-grid {
       display: grid;
       grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 24px;
+      gap: 28px;
+      margin-bottom: 28px;
     }
-
-    .footer-title {
-      margin: 0 0 8px;
-      font-size: 0.96rem;
-      font-weight: 750;
-      color: var(--text-primary);
-    }
-
-    .footer-text {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    .footer-links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.88rem;
-    }
-
+    .footer-title { margin: 0 0 10px; font-size: 0.95rem; font-weight: 700; color: #ffffff; }
+    .footer-text { margin: 0; font-size: 0.88rem; color: var(--text-on-dark-muted); }
+    .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; }
+    .footer-links a { color: #93c5fd; }
+    .footer-links a:hover { color: #ffffff; }
     .footer-bottom {
-      padding-top: 18px;
-      border-top: 1px solid var(--border-light);
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 12px;
-      font-size: 0.84rem;
-      color: var(--text-muted);
+      font-size: 0.82rem;
+      color: #94a3b8;
     }
 
-    @media (max-width: 900px) {
-      .hero-grid,
-      .dist-layout,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
+    /* Image Viewer Lightbox */
+    .image-viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(5, 16, 28, 0.94);
+    }
+    .image-viewer.is-open { display: flex; }
+    .image-viewer-content { display: flex; flex-direction: column; align-items: center; gap: 12px; width: min(100%, 1000px); max-height: 100%; }
+    .image-viewer img { display: block; max-width: 100%; max-height: calc(100vh - 150px); object-fit: contain; border-radius: 12px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45); }
+    .image-viewer-caption { margin: 0; color: #ffffff; text-align: center; font-size: 0.92rem; }
+    .image-viewer-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+    .image-viewer-controls button, .image-viewer-controls a {
+      min-height: 42px;
+      padding: 9px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-sm);
+      background: #1e293b;
+      color: #ffffff;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .image-viewer-controls button:hover, .image-viewer-controls a:hover { background: #334155; text-decoration: none; }
+    .image-viewer-close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; padding: 0 !important; font-size: 1.5rem !important; line-height: 1; }
 
-      .specs-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    /* Scroll Reveal Animations */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-      .screenshot-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
 
-    @media (max-width: 640px) {
-      .nav-links {
-        display: none;
-      }
-
-      .specs-grid,
-      .security-grid,
-      .steps-list,
-      .updates-grid {
+    @media (max-width: 980px) {
+      .hero-grid, .dist-layout, .footer-grid { grid-template-columns: 1fr; }
+      .screenshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .specs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .play-stats-bar, .download-trust, .specs-grid, .security-grid, .steps-list, .updates-grid, .screenshot-grid {
         grid-template-columns: 1fr;
       }
-
-      .btn-download {
-        width: 100%;
-      }
+      .meta-chip { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+      .meta-chip:last-child { border-bottom: none; }
+      .btn-download, .btn-secondary { width: 100%; }
+      .mascot-banner { grid-template-columns: 1fr; text-align: center; justify-items: center; }
     }
   </style>
 </head>
 <body>
+  <!-- Official Domain Verification Strip -->
+  <div class="official-strip">
+    <div class="container official-strip-inner">
+      <div class="official-strip-left">
+        <span class="strip-lock" aria-hidden="true">🔒</span>
+        <span>Official Distribution Portal · <strong>https://elwoic.in/app/</strong></span>
+      </div>
+      <span>Independent Community Weather Initiative · Elamkulam, Malappuram, Kerala</span>
+    </div>
+  </div>
+
+  <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-mark" href="https://elwoic.in">
-        <span class="brand-badge" aria-hidden="true">E</span>
-        <span>ELWOIC</span>
+        <span class="brand-logo-slot" aria-hidden="true">
+          <span class="brand-fallback">E</span>
+          <!-- IMAGE SLOT: Header Logo -->
+          <img src="./assets/elwoic-logo.png" alt="" onload="this.parentElement.classList.add('has-image');" onerror="this.style.display='none';" />
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-name">ELWOIC</span>
+          <span class="brand-sub">Official App Portal</span>
+        </span>
       </a>
       <nav class="nav-links" aria-label="Page sections">
-        <a href="#language" hidden></a>
         <a href="#about">About</a>
         <a href="#details">Release Info</a>
         <a href="#distribution">Distribution</a>
@@ -1103,93 +1020,95 @@
   </header>
 
   <main>
-    <!-- Section 1: Hero / Download Area -->
+    <!-- Section 1: Authoritative Hero -->
     <section class="hero-section" aria-labelledby="hero-heading">
+      <!-- BACKGROUND IMAGE SLOT: Replace src with your wide weather/station banner photo -->
+      <div class="hero-bg-slot" aria-hidden="true">
+        <img src="./assets/hero-bg.jpg" alt="" onerror="this.style.display='none';" />
+      </div>
+
       <div class="container">
-        <div class="hero-card">
-          <div class="hero-grid">
-            <div>
-              <div class="app-identity">
-                <div class="app-icon-box">
-                  <img
-                    src="./assets/elwoic-app-icon.png"
-                    alt="ELWOIC Android application icon"
-                    onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:1.5rem;&quot;>EL</span>';"
-                  />
-                </div>
-                <div>
-                  <span class="status-pill">Official Direct Release</span>
-                  <h1 class="hero-title" id="hero-heading">ELWOIC Android App</h1>
-                </div>
+        <div class="hero-grid">
+          <div>
+            <div class="app-identity">
+              <div class="app-icon-box">
+                <!-- IMAGE SLOT: Official App Icon (512x512 PNG recommended) -->
+                <img
+                  src="./assets/elwoic-app-icon.png"
+                  alt="ELWOIC Android application icon"
+                  onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:900;font-size:1.75rem;&quot;>EL</span>';"
+                />
               </div>
-
-              <p class="hero-lead">
-                Official Android application from the <strong>Elamkulam Local Weather Observation &amp; Information Centre (ELWOIC)</strong> in Malappuram, Kerala—bringing local weather information and digital services directly to your Android device.
-              </p>
-
-              <div class="meta-chips" aria-label="Release summary">
-                <span class="meta-chip">Version <span id="hero-version">1.0</span></span>
-                <span class="meta-chip">Size: <span id="hero-size">~44 MB</span></span>
-                <span class="meta-chip">Android (APK)</span>
-              </div>
-
-              <div class="cta-group">
-                <a
-                  id="primary-download-btn"
-                  class="btn-download"
-                  href="https://github.com/elwoic/elamkulam-local-weather-observation-and-information-centre/releases/download/v1.0/ELWOIC.apk"
-                  download="ELWOIC.apk"
-                >
-                  <span>Download for Android</span>
-                  <span aria-hidden="true">↓</span>
-                </a>
-                <a
-                  id="release-page-link"
-                  class="btn-secondary"
-                  href="https://github.com/elwoic/elamkulam-local-weather-observation-and-information-centre/releases/tag/v1.0"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Release Notes (v1.0) ↗
-                </a>
-              </div>
-
-              <p class="download-note">
-                Downloaded directly from ELWOIC's official GitHub Releases asset (<span class="mono">ELWOIC.apk</span>). No account required.
-              </p>
-              <div class="download-trust" aria-label="Download safety information">
-                <div class="trust-item">
-                  <span class="trust-icon" aria-hidden="true">✓</span>
-                  <span><strong id="trust-source-title">Official ELWOIC source</strong><small id="trust-source-detail">APK hosted on ELWOIC's GitHub Releases.</small></span>
-                </div>
-                <div class="trust-item">
-                  <span class="trust-icon" aria-hidden="true">🔒</span>
-                  <span><strong id="trust-https-title">HTTPS delivery</strong><small id="trust-https-detail">The download link uses an encrypted HTTPS connection.</small></span>
-                </div>
-                <div class="trust-item">
-                  <span class="trust-icon" aria-hidden="true">#</span>
-                  <span><strong id="trust-checksum-title">Check the file integrity</strong><small id="trust-checksum-detail"><a href="#security">Compare the published SHA-256 checksum</a> before installing.</small></span>
-                </div>
+              <div>
+                <span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span> Official Direct Release</span>
+                <h1 class="hero-title" id="hero-heading">ELWOIC Android App</h1>
               </div>
             </div>
 
-            <!-- Dedicated space for primary app screenshot -->
-            <div class="hero-preview-frame">
-              <div class="phone-screen-slot" id="hero-screenshot-slot">
-                <img
-                  src="/pictures/appscreenshot-1.jpeg"
-                  alt="ELWOIC Android app screen preview"
-                  onload="this.nextElementSibling.style.display='none';"
-                  onerror="this.style.display='none';"
-                />
-                <div>
-                  <span class="placeholder-badge">Screenshot Slot</span>
-                  <h2 class="placeholder-title">App Preview Screen</h2>
-                  <p class="placeholder-desc">
-                    Add your main ELWOIC Android app screenshot here once ready.
-                  </p>
-                  <div class="placeholder-path">./assets/app-hero-screenshot.png</div>
-                </div>
+            <p class="hero-lead">
+              Official Android application from the <strong>Elamkulam Local Weather Observation &amp; Information Centre (ELWOIC)</strong> in Malappuram, Kerala—bringing local weather information and digital services directly to your Android device.
+            </p>
+
+            <div class="play-stats-bar" aria-label="Release summary">
+              <span class="meta-chip">Version <span id="hero-version">1.0</span></span>
+              <span class="meta-chip">Size: <span id="hero-size">~44 MB</span></span>
+              <span class="meta-chip">Android (APK)</span>
+            </div>
+
+            <div class="cta-group">
+              <a
+                id="primary-download-btn"
+                class="btn-download"
+                href="https://github.com/elwoic/elamkulam-local-weather-observation-and-information-centre/releases/download/v1.0/ELWOIC.apk"
+                download="ELWOIC.apk"
+              >
+                <span>Download for Android</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                id="release-page-link"
+                class="btn-secondary"
+                href="https://github.com/elwoic/elamkulam-local-weather-observation-and-information-centre/releases/tag/v1.0"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Release Notes (v1.0) ↗
+              </a>
+            </div>
+
+            <p class="download-note">
+              Downloaded directly from ELWOIC's official GitHub Releases asset (<span class="mono">ELWOIC.apk</span>). No account required.
+            </p>
+
+            <div class="download-trust" aria-label="Download safety information">
+              <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">✓</span>
+                <span><strong id="trust-source-title">Official ELWOIC source</strong><small id="trust-source-detail">APK hosted on ELWOIC's GitHub Releases.</small></span>
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">🔒</span>
+                <span><strong id="trust-https-title">HTTPS delivery</strong><small id="trust-https-detail">The download link uses an encrypted HTTPS connection.</small></span>
+              </div>
+              <div class="trust-item">
+                <span class="trust-icon" aria-hidden="true">#</span>
+                <span><strong id="trust-checksum-title">Check the file integrity</strong><small id="trust-checksum-detail"><a href="#security">Compare the published SHA-256 checksum</a> before installing.</small></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-preview-frame">
+            <div class="phone-screen-slot" id="hero-screenshot-slot">
+              <img
+                src="/pictures/appscreenshot-1.jpeg"
+                alt="ELWOIC Android app screen preview"
+                onload="this.nextElementSibling.style.display='none';"
+                onerror="this.style.display='none';"
+              />
+              <div>
+                <span class="placeholder-badge">Screenshot Slot</span>
+                <h2 class="placeholder-title">App Preview Screen</h2>
+                <p class="placeholder-desc">Add your main ELWOIC Android app screenshot here once ready.</p>
+                <div class="placeholder-path">/pictures/appscreenshot-1.jpeg</div>
               </div>
             </div>
           </div>
@@ -1197,86 +1116,99 @@
       </div>
     </section>
 
-    <!-- Section 2: About the Application -->
-    <section id="about" aria-labelledby="about-heading">
+    <!-- Brand Logos, Icons & Mascots Strip (Place your extra image filenames here) -->
+    <div class="identity-bar">
+      <div class="container identity-bar-grid">
+        <span class="identity-bar-label">Official Brand &amp; Verification Assets</span>
+        <div class="brand-art-rail">
+          <div class="brand-art-item">
+            <img src="./assets/elwoic-logo.png" alt="ELWOIC Logo" onerror="this.style.display='none';" />
+            <span><strong>ELWOIC Emblem</strong><small>./assets/elwoic-logo.png</small></span>
+          </div>
+          <div class="brand-art-item">
+            <img src="./assets/elwoic-mascot.png" alt="ELWOIC Mascot" onerror="this.style.display='none';" />
+            <span><strong>ELWOIC Mascot</strong><small>./assets/elwoic-mascot.png</small></span>
+          </div>
+          <div class="brand-art-item">
+            <img src="./assets/elwoic-seal.png" alt="ELWOIC Official Seal" onerror="this.style.display='none';" />
+            <span><strong>Official Seal</strong><small>./assets/elwoic-seal.png</small></span>
+          </div>
+          <div class="brand-art-item">
+            <img src="./assets/elwoic-badge.png" alt="ELWOIC Weather Badge" onerror="this.style.display='none';" />
+            <span><strong>Station Badge</strong><small>./assets/elwoic-badge.png</small></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: About & Screenshot Gallery -->
+    <section id="about" class="section-alt reveal" aria-labelledby="about-heading">
       <div class="container">
-        <div class="card about-grid">
-          <div class="section-header" style="margin-bottom: 0;">
-            <span class="section-eyebrow">About the App</span>
-            <h2 class="section-title" id="about-heading">Built for Direct Mobile Access in Elamkulam</h2>
-            <p class="section-subtitle">
-              ELWOIC is an independent, student-run, non-profit local weather observation and information initiative operating in Elamkulam, Malappuram, Kerala. The ELWOIC Android application provides a dedicated mobile experience to access ELWOIC's weather information and digital services without relying solely on manual browser visits. The app is independently distributed by ELWOIC and is not currently published on the Google Play Store.
-            </p>
+        <div class="section-header">
+          <span class="section-eyebrow">About the App</span>
+          <h2 class="section-title" id="about-heading">Built for Direct Mobile Access in Elamkulam</h2>
+          <p class="section-subtitle">
+            ELWOIC is an independent, student-run, non-profit local weather observation and information initiative operating in Elamkulam, Malappuram, Kerala. The ELWOIC Android application provides a dedicated mobile experience to access ELWOIC's weather information and digital services without relying solely on manual browser visits. The app is independently distributed by ELWOIC and is not currently published on the Google Play Store.
+          </p>
+        </div>
+
+        <div class="screenshot-grid" aria-label="Application screenshots gallery">
+          <div class="screenshot-slot">
+            <img src="/pictures/appscreenshot-2.jpeg" alt="ELWOIC Android app view 1" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
+            <div>
+              <span class="placeholder-badge">Screenshot 1</span>
+              <h3 class="placeholder-title">Add App Screenshot</h3>
+              <p class="placeholder-desc">Replace with an actual screen capture from ELWOIC v1.0.</p>
+              <div class="placeholder-path">/pictures/appscreenshot-2.jpeg</div>
+            </div>
           </div>
 
-          <!-- Dedicated space for additional real app screenshots -->
-          <div class="screenshot-grid" aria-label="Application screenshots gallery">
-            <div class="screenshot-slot">
-              <img
-                src="/pictures/appscreenshot-2.jpeg"
-                alt="ELWOIC Android app view 1"
-                onload="this.nextElementSibling.style.display='none';"
-                onerror="this.style.display='none';"
-              />
-              <div>
-                <span class="placeholder-badge">Screenshot 1</span>
-                <h3 class="placeholder-title">Add App Screenshot</h3>
-                <p class="placeholder-desc">Replace with an actual screen capture from ELWOIC v1.0.</p>
-                <div class="placeholder-path">./assets/screenshot-1.png</div>
-              </div>
+          <div class="screenshot-slot">
+            <img src="/pictures/appscreenshot-3.jpeg" alt="ELWOIC Android app view 2" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
+            <div>
+              <span class="placeholder-badge">Screenshot 2</span>
+              <h3 class="placeholder-title">Add App Screenshot</h3>
+              <p class="placeholder-desc">Replace with an actual screen capture from ELWOIC v1.0.</p>
+              <div class="placeholder-path">/pictures/appscreenshot-3.jpeg</div>
             </div>
+          </div>
 
-            <div class="screenshot-slot">
-              <img
-                src="/pictures/appscreenshot-3.jpeg"
-                alt="ELWOIC Android app view 2"
-                onload="this.nextElementSibling.style.display='none';"
-                onerror="this.style.display='none';"
-              />
-              <div>
-                <span class="placeholder-badge">Screenshot 2</span>
-                <h3 class="placeholder-title">Add App Screenshot</h3>
-                <p class="placeholder-desc">Replace with an actual screen capture from ELWOIC v1.0.</p>
-                <div class="placeholder-path">./assets/screenshot-2.png</div>
-              </div>
+          <div class="screenshot-slot">
+            <img src="/pictures/appscreenshot-4.jpeg" alt="ELWOIC Android app view 3" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
+            <div>
+              <span class="placeholder-badge">Screenshot 3</span>
+              <h3 class="placeholder-title">Add App Screenshot</h3>
+              <p class="placeholder-desc">Replace with an actual screen capture from ELWOIC v1.0.</p>
+              <div class="placeholder-path">/pictures/appscreenshot-4.jpeg</div>
             </div>
+          </div>
 
-            <div class="screenshot-slot">
-              <img
-                src="/pictures/appscreenshot-4.jpeg"
-                alt="ELWOIC Android app view 3"
-                onload="this.nextElementSibling.style.display='none';"
-                onerror="this.style.display='none';"
-              />
-              <div>
-                <span class="placeholder-badge">Screenshot 3</span>
-                <h3 class="placeholder-title">Add App Screenshot</h3>
-                <p class="placeholder-desc">Replace with an actual screen capture from ELWOIC v1.0.</p>
-                <div class="placeholder-path">./assets/screenshot-3.png</div>
-              </div>
+          <div class="screenshot-slot">
+            <img src="/pictures/appscreenshot-5.jpeg" alt="ELWOIC Android app view 4" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
+            <div>
+              <span class="placeholder-badge">Screenshot 4</span>
+              <h3 class="placeholder-title">Add App Screenshot</h3>
+              <p class="placeholder-desc">Replace with an actual screen capture from ELWOIC v1.0.</p>
+              <div class="placeholder-path">/pictures/appscreenshot-5.jpeg</div>
             </div>
+          </div>
+        </div>
 
-            <div class="screenshot-slot">
-              <img
-                src="/pictures/appscreenshot-5.jpeg"
-                alt="ELWOIC Android app view 4"
-                onload="this.nextElementSibling.style.display='none';"
-                onerror="this.style.display='none';"
-              />
-              <div>
-                <span class="placeholder-badge">Screenshot 4</span>
-                <h3 class="placeholder-title">Add App Screenshot</h3>
-                <p class="placeholder-desc">Replace with an actual screen capture from ELWOIC v1.0.</p>
-                <div class="placeholder-path">./assets/screenshot-4.png</div>
-              </div>
-            </div>
+        <!-- Optional Mascot Spotlight Slot -->
+        <div class="mascot-banner">
+          <div class="mascot-slot-box">
+            <img src="./assets/elwoic-mascot-large.png" alt="ELWOIC Mascot" onerror="this.style.display='none';" />
+          </div>
+          <div>
+            <h3>ELWOIC Community Initiative</h3>
+            <p>Operated transparently from Elamkulam with verified open-release packaging. Drop your mascot PNG at <span class="mono">./assets/elwoic-mascot-large.png</span> to feature it here.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Section 3: Download Information -->
-    <section id="details" aria-labelledby="details-heading">
+    <section id="details" class="reveal" aria-labelledby="details-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Download Information</span>
@@ -1287,44 +1219,20 @@
         </div>
 
         <div class="specs-grid">
-          <div class="spec-item">
-            <div class="spec-label">Application Name</div>
-            <div class="spec-value">ELWOIC</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-label">Current Version</div>
-            <div class="spec-value"><span id="spec-version">1.0</span> (Code <span id="spec-code">1</span>)</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-label">Package ID</div>
-            <div class="spec-value mono">com.aistudio.elwoic.krmvqx</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-label">File Format</div>
-            <div class="spec-value">Android Package Kit (APK)</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-label">File Size</div>
-            <div class="spec-value" id="spec-size">Approximately 44 MB</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-label">Distribution</div>
-            <div class="spec-value">Direct APK Download</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-label">APK Hosting</div>
-            <div class="spec-value">GitHub Releases</div>
-          </div>
-          <div class="spec-item">
-            <div class="spec-label">Update Manifest</div>
-            <div class="spec-value">ELWOIC Cloudflare Pages</div>
-          </div>
+          <div class="spec-item"><div class="spec-label">Application Name</div><div class="spec-value">ELWOIC</div></div>
+          <div class="spec-item"><div class="spec-label">Current Version</div><div class="spec-value"><span id="spec-version">1.0</span> (Code <span id="spec-code">1</span>)</div></div>
+          <div class="spec-item"><div class="spec-label">Package ID</div><div class="spec-value mono">com.aistudio.elwoic.krmvqx</div></div>
+          <div class="spec-item"><div class="spec-label">File Format</div><div class="spec-value">Android Package Kit (APK)</div></div>
+          <div class="spec-item"><div class="spec-label">File Size</div><div class="spec-value" id="spec-size">Approximately 44 MB</div></div>
+          <div class="spec-item"><div class="spec-label">Distribution</div><div class="spec-value">Direct APK Download</div></div>
+          <div class="spec-item"><div class="spec-label">APK Hosting</div><div class="spec-value">GitHub Releases</div></div>
+          <div class="spec-item"><div class="spec-label">Update Manifest</div><div class="spec-value">ELWOIC Cloudflare Pages</div></div>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: How ELWOIC Distributes the App -->
-    <section id="distribution" aria-labelledby="distribution-heading">
+    <!-- Section 4: Distribution Architecture -->
+    <section id="distribution" class="section-alt reveal" aria-labelledby="distribution-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Distribution Architecture</span>
@@ -1353,35 +1261,17 @@
           <div class="flow-diagram" aria-label="App update and installation flow diagram">
             <h3>Update &amp; Installation Flow</h3>
             <ol class="flow-steps">
-              <li class="flow-node">
-                <span>ELWOIC Android App</span>
-                <span class="flow-tag">Client</span>
-              </li>
+              <li class="flow-node"><span>ELWOIC Android App</span><span class="flow-tag">Client</span></li>
               <li class="flow-arrow" aria-hidden="true">↓</li>
-              <li class="flow-node">
-                <span>Checks official ELWOIC update manifest (<span class="mono">elwoic.in/app/version.json</span>)</span>
-                <span class="flow-tag">ELWOIC Domain</span>
-              </li>
+              <li class="flow-node"><span>Checks official ELWOIC update manifest (<span class="mono">elwoic.in/app/version.json</span>)</span><span class="flow-tag">ELWOIC Domain</span></li>
               <li class="flow-arrow" aria-hidden="true">↓</li>
-              <li class="flow-node">
-                <span>Receives version information and APK download address</span>
-                <span class="flow-tag">Manifest</span>
-              </li>
+              <li class="flow-node"><span>Receives version information and APK download address</span><span class="flow-tag">Manifest</span></li>
               <li class="flow-arrow" aria-hidden="true">↓</li>
-              <li class="flow-node">
-                <span>Downloads APK from GitHub Releases when an update is available</span>
-                <span class="flow-tag gh">GitHub Releases</span>
-              </li>
+              <li class="flow-node"><span>Downloads APK from GitHub Releases when an update is available</span><span class="flow-tag gh">GitHub Releases</span></li>
               <li class="flow-arrow" aria-hidden="true">↓</li>
-              <li class="flow-node">
-                <span>Verifies the downloaded package (identity, signature, checksum &amp; checks)</span>
-                <span class="flow-tag">Integrity Check</span>
-              </li>
+              <li class="flow-node"><span>Verifies the downloaded package (identity, signature, checksum &amp; checks)</span><span class="flow-tag">Integrity Check</span></li>
               <li class="flow-arrow" aria-hidden="true">↓</li>
-              <li class="flow-node">
-                <span>Uses Android's standard installation process</span>
-                <span class="flow-tag os">Android OS</span>
-              </li>
+              <li class="flow-node"><span>Uses Android's standard installation process</span><span class="flow-tag os">Android OS</span></li>
             </ol>
           </div>
         </div>
@@ -1389,7 +1279,7 @@
     </section>
 
     <!-- Section 5: Security and Authenticity -->
-    <section id="security" aria-labelledby="security-heading">
+    <section id="security" class="reveal" aria-labelledby="security-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Security &amp; Authenticity</span>
@@ -1406,44 +1296,34 @@
         <div class="security-grid">
           <div class="security-item">
             <h3>Official Release &amp; HTTPS Transport</h3>
-            <p>
-              The download link points directly to ELWOIC's official GitHub Release asset over HTTPS, and manifest checks target ELWOIC's official <span class="mono">elwoic.in</span> domain.
-            </p>
+            <p>The download link points directly to ELWOIC's official GitHub Release asset over HTTPS, and manifest checks target ELWOIC's official <span class="mono">elwoic.in</span> domain.</p>
           </div>
           <div class="security-item">
             <h3>Permanent Signing Key via GitHub Actions</h3>
-            <p>
-              The APK is built and signed using ELWOIC's permanent Android signing key stored in GitHub Actions Secrets, with temporary keystore files removed after build and signatures verified during release. Future updates use the same permanent signing key.
-            </p>
+            <p>The APK is built and signed using ELWOIC's permanent Android signing key stored in GitHub Actions Secrets, with temporary keystore files removed after build and signatures verified during release. Future updates use the same permanent signing key.</p>
           </div>
           <div class="security-item">
             <h3>In-App Package &amp; Signature Validation</h3>
-            <p>
-              The app's update system performs SHA-256 verification (when supplied in the manifest), APK ZIP/archive validation, package ID and version-code checks, signing-certificate fingerprint checks, host/redirect restrictions, HTTPS handling, and storage checks.
-            </p>
+            <p>The app's update system performs SHA-256 verification (when supplied in the manifest), APK ZIP/archive validation, package ID and version-code checks, signing-certificate fingerprint checks, host/redirect restrictions, HTTPS handling, and storage checks.</p>
           </div>
           <div class="security-item">
             <h3>Standard Android Installation</h3>
-            <p>
-              Once validated, installation hands off to Android's standard package installer rather than bypassing system protections.
-            </p>
+            <p>Once validated, installation hands off to Android's standard package installer rather than bypassing system protections.</p>
           </div>
         </div>
 
-        <details class="tech-drawer">
+        <details class="tech-drawer" open>
           <summary>
             <span>Technical Verification: Current SHA-256 Checksum</span>
-            <span style="font-size: 0.85rem; color: var(--accent-blue);">Expand / Collapse</span>
+            <span style="font-size: 0.85rem; color: var(--brand-blue);">Expand / Collapse</span>
           </summary>
           <div class="checksum-box">
-            <p class="footer-text">
+            <p class="footer-text" style="color: var(--text-secondary);">
               A SHA-256 checksum helps verify that the downloaded <span class="mono">ELWOIC.apk</span> file matches the published release bytes without corruption or alteration—however, a checksum by itself does not establish publisher trustworthiness on its own.
             </p>
             <div class="checksum-row">
               <code class="checksum-code" id="sha256-value">9174cd73a1e72fcad337b823d45166bb4282b879d83237f56636a0d921f763e6</code>
-              <button type="button" class="btn-copy" id="copy-sha256-btn" aria-label="Copy SHA-256 checksum">
-                Copy SHA-256
-              </button>
+              <button type="button" class="btn-copy" id="copy-sha256-btn" aria-label="Copy SHA-256 checksum">Copy SHA-256</button>
             </div>
           </div>
         </details>
@@ -1451,7 +1331,7 @@
     </section>
 
     <!-- Section 6: Installation Guide -->
-    <section id="install" aria-labelledby="install-heading">
+    <section id="install" class="section-alt reveal" aria-labelledby="install-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Installation Guide</span>
@@ -1462,48 +1342,12 @@
         </div>
 
         <ol class="steps-list">
-          <li class="step-card">
-            <span class="step-num">1</span>
-            <div>
-              <h3>Tap Download for Android</h3>
-              <p>Select the <strong>Download for Android</strong> button in the download section above to start downloading <span class="mono">ELWOIC.apk</span>.</p>
-            </div>
-          </li>
-          <li class="step-card">
-            <span class="step-num">2</span>
-            <div>
-              <h3>Wait for Download Completion</h3>
-              <p>Allow the ~44 MB APK file to finish downloading completely before opening it.</p>
-            </div>
-          </li>
-          <li class="step-card">
-            <span class="step-num">3</span>
-            <div>
-              <h3>Open ELWOIC.apk</h3>
-              <p>Tap the completed download notification or open the downloaded <span class="mono">ELWOIC.apk</span> file from your browser downloads or Files app.</p>
-            </div>
-          </li>
-          <li class="step-card">
-            <span class="step-num">4</span>
-            <div>
-              <h3>Review Install Permission Prompt</h3>
-              <p>If Android asks for permission to install apps from that browser or file manager, review the prompt and allow it only if you intentionally downloaded the APK from the official ELWOIC page.</p>
-            </div>
-          </li>
-          <li class="step-card">
-            <span class="step-num">5</span>
-            <div>
-              <h3>Tap Install</h3>
-              <p>Confirm the installation prompt in Android's package installer and wait for the setup to finish.</p>
-            </div>
-          </li>
-          <li class="step-card">
-            <span class="step-num">6</span>
-            <div>
-              <h3>Open ELWOIC</h3>
-              <p>Once installed, tap <strong>Open</strong> or launch ELWOIC from your app drawer.</p>
-            </div>
-          </li>
+          <li class="step-card"><span class="step-num">1</span><div><h3>Tap Download for Android</h3><p>Select the <strong>Download for Android</strong> button in the download section above to start downloading <span class="mono">ELWOIC.apk</span>.</p></div></li>
+          <li class="step-card"><span class="step-num">2</span><div><h3>Wait for Download Completion</h3><p>Allow the ~44 MB APK file to finish downloading completely before opening it.</p></div></li>
+          <li class="step-card"><span class="step-num">3</span><div><h3>Open ELWOIC.apk</h3><p>Tap the completed download notification or open the downloaded <span class="mono">ELWOIC.apk</span> file from your browser downloads or Files app.</p></div></li>
+          <li class="step-card"><span class="step-num">4</span><div><h3>Review Install Permission Prompt</h3><p>If Android asks for permission to install apps from that browser or file manager, review the prompt and allow it only if you intentionally downloaded the APK from the official ELWOIC page.</p></div></li>
+          <li class="step-card"><span class="step-num">5</span><div><h3>Tap Install</h3><p>Confirm the installation prompt in Android's package installer and wait for the setup to finish.</p></div></li>
+          <li class="step-card"><span class="step-num">6</span><div><h3>Open ELWOIC</h3><p>Once installed, tap <strong>Open</strong> or launch ELWOIC from your app drawer.</p></div></li>
         </ol>
 
         <div class="install-callout">
@@ -1513,7 +1357,7 @@
     </section>
 
     <!-- Section 7: Future Updates -->
-    <section id="updates" aria-labelledby="updates-heading">
+    <section id="updates" class="reveal" aria-labelledby="updates-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Future Updates</span>
@@ -1526,22 +1370,18 @@
         <div class="updates-grid">
           <div class="update-card">
             <h3>Automatic Background Checks</h3>
-            <p>
-              ELWOIC includes a background update-checking mechanism scheduled via WorkManager (configured for a 24-hour interval) that checks <span class="mono">elwoic.in/app/version.json</span> and notifies you when a newer release is published.
-            </p>
+            <p>ELWOIC includes a background update-checking mechanism scheduled via WorkManager (configured for a 24-hour interval) that checks <span class="mono">elwoic.in/app/version.json</span> and notifies you when a newer release is published.</p>
           </div>
           <div class="update-card">
             <h3>Manual Update Check in the App</h3>
-            <p>
-              You can also check for updates anytime directly inside the app by tapping the <strong>Check for Update</strong> button. When a newer version is available, the app can download and validate the new APK before installation.
-            </p>
+            <p>You can also check for updates anytime directly inside the app by tapping the <strong>Check for Update</strong> button. When a newer version is available, the app can download and validate the new APK before installation.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 8: Frequently Asked Questions -->
-    <section id="faq" aria-labelledby="faq-heading">
+    <!-- Section 8: FAQ -->
+    <section id="faq" class="section-alt reveal" aria-labelledby="faq-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">FAQ</span>
@@ -1549,68 +1389,15 @@
         </div>
 
         <div class="faq-list">
-          <details class="faq-item">
-            <summary>Why is ELWOIC not available on Google Play Store?</summary>
-            <p class="faq-answer">
-              ELWOIC is an independent, student-run, non-profit local weather observation and information initiative in Elamkulam, Malappuram, Kerala, and currently distributes its Android APK directly rather than through Google Play Store.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Is this an official ELWOIC application?</summary>
-            <p class="faq-answer">
-              Yes. This download page is part of <span class="mono">elwoic.in</span>, the APK is published to ELWOIC's official GitHub Release, and builds are signed using ELWOIC's permanent Android signing key.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Why does Android show an installation warning?</summary>
-            <p class="faq-answer">
-              Android displays a warning when installing an APK outside the Google Play Store. That prompt is standard Android behavior for independently distributed packages and does not by itself mean the file is malicious.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Where is the APK hosted?</summary>
-            <p class="faq-answer">
-              The APK file (<span class="mono">ELWOIC.apk</span>) is hosted as a release asset on ELWOIC's public GitHub Releases page, while update metadata is served from <span class="mono">https://elwoic.in/app/version.json</span> on Cloudflare Pages.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>How can I verify the downloaded file?</summary>
-            <p class="faq-answer">
-              You can compute the SHA-256 checksum of your downloaded <span class="mono">ELWOIC.apk</span> file and compare it against the published SHA-256 value in the Security section above. The app also performs integrity and signing checks during update handling.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Will the application receive future updates?</summary>
-            <p class="faq-answer">
-              Yes. When ELWOIC publishes a new release to GitHub Releases and updates <span class="mono">elwoic.in/app/version.json</span>, existing installations using the same permanent signing key can detect the update via the app's update-checking system.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Do I need to download the APK again for every update?</summary>
-            <p class="faq-answer">
-              No. You do not need to repeatedly visit this web page to search for new releases—the app checks for updates automatically in the background (every 24 hours) and supports manual checking via its Check for Update button.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Is an internet connection required?</summary>
-            <p class="faq-answer">
-              Yes. An internet connection is needed to download the APK, access live/online weather information and services, and check for updates.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>What should I do if installation fails?</summary>
-            <p class="faq-answer">
-              Confirm that <span class="mono">ELWOIC.apk</span> finished downloading completely, check that your device has enough free storage space, verify that installation permission was granted to the browser or file manager used to open the file, and try again.
-            </p>
-          </details>
+          <details class="faq-item"><summary>Why is ELWOIC not available on Google Play Store?</summary><p class="faq-answer">ELWOIC is an independent, student-run, non-profit local weather observation and information initiative in Elamkulam, Malappuram, Kerala, and currently distributes its Android APK directly rather than through Google Play Store.</p></details>
+          <details class="faq-item"><summary>Is this an official ELWOIC application?</summary><p class="faq-answer">Yes. This download page is part of <span class="mono">elwoic.in</span>, the APK is published to ELWOIC's official GitHub Release, and builds are signed using ELWOIC's permanent Android signing key.</p></details>
+          <details class="faq-item"><summary>Why does Android show an installation warning?</summary><p class="faq-answer">Android displays a warning when installing an APK outside the Google Play Store. That prompt is standard Android behavior for independently distributed packages and does not by itself mean the file is malicious.</p></details>
+          <details class="faq-item"><summary>Where is the APK hosted?</summary><p class="faq-answer">The APK file (<span class="mono">ELWOIC.apk</span>) is hosted as a release asset on ELWOIC's public GitHub Releases page, while update metadata is served from <span class="mono">https://elwoic.in/app/version.json</span> on Cloudflare Pages.</p></details>
+          <details class="faq-item"><summary>How can I verify the downloaded file?</summary><p class="faq-answer">You can compute the SHA-256 checksum of your downloaded <span class="mono">ELWOIC.apk</span> file and compare it against the published SHA-256 value in the Security section above. The app also performs integrity and signing checks during update handling.</p></details>
+          <details class="faq-item"><summary>Will the application receive future updates?</summary><p class="faq-answer">Yes. When ELWOIC publishes a new release to GitHub Releases and updates <span class="mono">elwoic.in/app/version.json</span>, existing installations using the same permanent signing key can detect the update via the app's update-checking system.</p></details>
+          <details class="faq-item"><summary>Do I need to download the APK again for every update?</summary><p class="faq-answer">No. You do not need to repeatedly visit this web page to search for new releases—the app checks for updates automatically in the background (every 24 hours) and supports manual checking via its Check for Update button.</p></details>
+          <details class="faq-item"><summary>Is an internet connection required?</summary><p class="faq-answer">Yes. An internet connection is needed to download the APK, access live/online weather information and services, and check for updates.</p></details>
+          <details class="faq-item"><summary>What should I do if installation fails?</summary><p class="faq-answer">Confirm that <span class="mono">ELWOIC.apk</span> finished downloading completely, check that your device has enough free storage space, verify that installation permission was granted to the browser or file manager used to open the file, and try again.</p></details>
         </div>
       </div>
     </section>
@@ -1626,24 +1413,14 @@
             Elamkulam Local Weather Observation &amp; Information Centre — independent, student-run, non-profit local weather observation and information initiative in Elamkulam, Malappuram, Kerala.
           </p>
         </div>
-
         <div>
           <h2 class="footer-title">Official Links</h2>
           <ul class="footer-links">
             <li><a href="https://elwoic.in">Official Website (elwoic.in)</a></li>
-            <li>
-              <a
-                href="https://github.com/elwoic/elamkulam-local-weather-observation-and-information-centre/releases/tag/v1.0"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub Release v1.0
-              </a>
-            </li>
+            <li><a href="https://github.com/elwoic/elamkulam-local-weather-observation-and-information-centre/releases/tag/v1.0" target="_blank" rel="noopener noreferrer">GitHub Release v1.0</a></li>
             <li><a href="https://elwoic.in/privacy" rel="noopener noreferrer">Privacy Information</a></li>
           </ul>
         </div>
-
         <div>
           <h2 class="footer-title">Contact</h2>
           <ul class="footer-links">
@@ -1652,7 +1429,6 @@
           </ul>
         </div>
       </div>
-
       <div class="footer-bottom">
         <span>© <span id="copyright-year">2026</span> ELWOIC — Elamkulam Local Weather Observation &amp; Information Centre.</span>
         <span>Independent Android Distribution (Package: <span class="mono">com.aistudio.elwoic.krmvqx</span>)</span>
@@ -1660,6 +1436,7 @@
     </div>
   </footer>
 
+  <!-- Lightbox Image Viewer -->
   <div class="image-viewer" id="image-viewer" role="dialog" aria-modal="true" aria-label="ചിത്രം കാണുക" aria-hidden="true">
     <button class="image-viewer-close" id="image-viewer-close" type="button" aria-label="അടയ്ക്കുക">×</button>
     <div class="image-viewer-content">
@@ -1679,9 +1456,25 @@
       const MANIFEST_URL = "https://elwoic.in/app/version.json";
       const ALLOWED_HOST = "github.com";
 
+      /* Scroll Reveal Animation */
+      const revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        revealItems.forEach(function (el) { observer.observe(el); });
+      } else {
+        revealItems.forEach(function (el) { el.classList.add("is-visible"); });
+      }
+
       const translations = {
-        "nav-links a": ["കുറിച്ച്", "റിലീസ് വിവരങ്ങൾ", "വിതരണം", "സുരക്ഷ", "ഇൻസ്റ്റാൾ ഗൈഡ്", "FAQ"],
-        ".status-pill": "ഔദ്യോഗിക നേരിട്ടുള്ള റിലീസ്",
+        ".nav-links a": ["കുറിച്ച്", "റിലീസ് വിവരങ്ങൾ", "വിതരണം", "സുരക്ഷ", "ഇൻസ്റ്റാൾ ഗൈഡ്", "FAQ"],
+        ".status-pill": "<span class=\"pulse-dot\" aria-hidden=\"true\"></span> ഔദ്യോഗിക നേരിട്ടുള്ള റിലീസ്",
         ".hero-title": "ELWOIC Android App",
         ".hero-lead": "<strong>എളംകുളം ലോക്കൽ വെതർ ഒബ്സർവേഷൻ &amp; ഇൻഫർമേഷൻ സെന്റർ (ELWOIC)</strong> അവതരിപ്പിക്കുന്ന ഔദ്യോഗിക Android ആപ്പ്. മലപ്പുറം, കേരളത്തിലെ പ്രാദേശിക കാലാവസ്ഥാ വിവരങ്ങളും ഡിജിറ്റൽ സേവനങ്ങളും നിങ്ങളുടെ Android ഫോണിൽ എളുപ്പത്തിൽ ലഭ്യമാക്കുന്നു.",
         ".meta-chip": ["പതിപ്പ് <span id=\"hero-version\">1.0</span>", "വലുപ്പം: <span id=\"hero-size\">~44 MB</span>", "Android (APK)"],
@@ -1694,9 +1487,6 @@
         "#trust-https-detail": "ഡൗൺലോഡ് ലിങ്ക് എൻക്രിപ്റ്റ് ചെയ്ത HTTPS കണക്ഷൻ ഉപയോഗിക്കുന്നു.",
         "#trust-checksum-title": "ഫയലിന്റെ സമഗ്രത പരിശോധിക്കുക",
         "#trust-checksum-detail": "ഇൻസ്റ്റാൾ ചെയ്യുന്നതിന് മുമ്പ് <a href=\"#security\">പ്രസിദ്ധീകരിച്ച SHA-256 checksum താരതമ്യം ചെയ്യുക</a>.",
-        ".placeholder-badge": ["സ്ക്രീൻഷോട്ട്", "സ്ക്രീൻഷോട്ട് 1", "സ്ക്രീൻഷോട്ട് 2", "സ്ക്രീൻഷോട്ട് 3", "സ്ക്രീൻഷോട്ട് 4"],
-        ".placeholder-title": ["ആപ്പ് പ്രിവ്യൂ", "ആപ്പ് സ്ക്രീൻഷോട്ട് ചേർക്കുക", "ആപ്പ് സ്ക്രീൻഷോട്ട് ചേർക്കുക", "ആപ്പ് സ്ക്രീൻഷോട്ട് ചേർക്കുക", "ആപ്പ് സ്ക്രീൻഷോട്ട് ചേർക്കുക"],
-        ".placeholder-desc": ["ELWOIC Android ആപ്പിന്റെ പ്രധാന സ്ക്രീൻഷോട്ട് ലഭ്യമാകുമ്പോൾ ഇവിടെ ചേർക്കുക.", "ELWOIC v1.0-ൽ നിന്നുള്ള യഥാർത്ഥ സ്ക്രീൻഷോട്ട് ചേർക്കുക.", "ELWOIC v1.0-ൽ നിന്നുള്ള യഥാർത്ഥ സ്ക്രീൻഷോട്ട് ചേർക്കുക.", "ELWOIC v1.0-ൽ നിന്നുള്ള യഥാർത്ഥ സ്ക്രീൻഷോട്ട് ചേർക്കുക.", "ELWOIC v1.0-ൽ നിന്നുള്ള യഥാർത്ഥ സ്ക്രീൻഷോട്ട് ചേർക്കുക."],
         ".section-eyebrow": ["ആപ്പിനെക്കുറിച്ച്", "ഡൗൺലോഡ് വിവരങ്ങൾ", "വിതരണ രീതി", "സുരക്ഷയും ആധികാരികതയും", "ഇൻസ്റ്റാളേഷൻ ഗൈഡ്", "പുതിയ അപ്‌ഡേറ്റുകൾ", "FAQ"],
         "#about-heading": "എളംകുളത്തേക്ക് നേരിട്ടുള്ള മൊബൈൽ സേവനം",
         ".section-subtitle": [
@@ -1731,7 +1521,6 @@
         ],
         ".tech-drawer summary span:first-child": "സാങ്കേതിക പരിശോധന: നിലവിലെ SHA-256 Checksum",
         ".tech-drawer summary span:last-child": "വികസിപ്പിക്കുക / ചുരുക്കുക",
-        ".checksum-box .footer-text": "ഡൗൺലോഡ് ചെയ്ത <span class=\"mono\">ELWOIC.apk</span> ഫയൽ പ്രസിദ്ധീകരിച്ച ഫയലുമായി പൊരുത്തപ്പെടുന്നുണ്ടോ എന്ന് പരിശോധിക്കാൻ SHA-256 checksum സഹായിക്കുന്നു. എന്നാൽ checksum മാത്രം പ്രസാധകന്റെ വിശ്വാസ്യത ഉറപ്പാക്കില്ല.",
         ".btn-copy": "SHA-256 പകർത്തുക",
         "#install-heading": "Android-ൽ ELWOIC ഇൻസ്റ്റാൾ ചെയ്യുന്നത് എങ്ങനെ",
         ".step-card h3": ["Download for Android അമർത്തുക", "ഡൗൺലോഡ് പൂർത്തിയാകുന്നത് വരെ കാത്തിരിക്കുക", "ELWOIC.apk തുറക്കുക", "ഇൻസ്റ്റാൾ അനുമതി പരിശോധിക്കുക", "Install അമർത്തുക", "ELWOIC തുറക്കുക"],
@@ -1764,29 +1553,25 @@
           "<span class=\"mono\">ELWOIC.apk</span> പൂർണമായി ഡൗൺലോഡ് ചെയ്തിട്ടുണ്ടോ, ഫോണിൽ മതിയായ storage ഉണ്ടോ, ഫയൽ തുറക്കാൻ ഉപയോഗിച്ച browser അല്ലെങ്കിൽ file manager-ന് ഇൻസ്റ്റാളേഷൻ അനുമതി നൽകിയിട്ടുണ്ടോ എന്ന് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക."
         ],
         ".footer-title": ["ELWOIC", "ഔദ്യോഗിക ലിങ്കുകൾ", "ബന്ധപ്പെടുക"],
-        ".footer-text": ["", "", "എളംകുളം, മലപ്പുറം, കേരളം, ഇന്ത്യ"],
-        ".footer-links a": ["ഔദ്യോഗിക വെബ്‌സൈറ്റ് (elwoic.in)", "GitHub Release v1.0", "സ്വകാര്യതാ വിവരങ്ങൾ", "ELWOIC-നെ ബന്ധപ്പെടുക"],
-        ".footer-bottom span:first-child": "© <span id=\"copyright-year\">2026</span> ELWOIC — Elamkulam Local Weather Observation &amp; Information Centre.",
-        ".footer-bottom span:last-child": "സ്വതന്ത്ര Android വിതരണം (Package: <span class=\"mono\">com.aistudio.elwoic.krmvqx</span>)"
+        ".footer-links a": ["ഔദ്യോഗിക വെബ്‌സൈറ്റ് (elwoic.in)", "GitHub Release v1.0", "സ്വകാര്യതാ വിവരങ്ങൾ", "ELWOIC-നെ ബന്ധപ്പെടുക"]
       };
 
       const originalContent = new Map();
       Object.keys(translations).forEach(function (selector) {
-        originalContent.set(selector, Array.from(document.querySelectorAll(selector), function (element) {
-          return element.innerHTML;
-        }));
+        originalContent.set(selector, Array.from(document.querySelectorAll(selector), function (el) { return el.innerHTML; }));
       });
 
       let currentLanguage = "en";
       let latestManifest = null;
       const languageButton = document.getElementById("language-toggle");
+
       function setLanguage(language) {
         const useMalayalam = language === "ml";
         Object.keys(translations).forEach(function (selector) {
           const elements = document.querySelectorAll(selector);
           const values = translations[selector];
-          elements.forEach(function (element, index) {
-            element.innerHTML = useMalayalam
+          elements.forEach(function (el, index) {
+            el.innerHTML = useMalayalam
               ? (Array.isArray(values) ? (values[index] || "") : values)
               : (originalContent.get(selector)[index] || "");
           });
@@ -1797,11 +1582,13 @@
         languageButton.setAttribute("aria-label", useMalayalam ? "Switch page language to English" : "ഭാഷ മലയാളത്തിലേക്ക് മാറ്റുക");
         applyManifestToDom();
       }
+
       languageButton.addEventListener("click", function () {
         setLanguage(currentLanguage === "ml" ? "en" : "ml");
       });
       setLanguage("ml");
 
+      /* Lightbox Viewer */
       const imageViewer = document.getElementById("image-viewer");
       const viewerImage = document.getElementById("image-viewer-image");
       const viewerCaption = document.getElementById("image-viewer-caption");
@@ -1812,30 +1599,24 @@
       let previouslyFocusedElement = null;
 
       function availableImages() {
-        return imageSources.filter(function (image) {
-          return image.naturalWidth > 0 && image.style.display !== "none";
-        });
+        return imageSources.filter(function (img) { return img.naturalWidth > 0 && img.style.display !== "none"; });
       }
-
       function showViewerImage(index) {
         const images = availableImages();
         if (!images.length) return;
         activeImageIndex = (index + images.length) % images.length;
-        const image = images[activeImageIndex];
-        const imageUrl = image.currentSrc || image.src;
-        viewerImage.src = imageUrl;
-        viewerImage.alt = image.alt || "ELWOIC app screenshot";
-        viewerCaption.textContent = (image.alt || "ELWOIC app screenshot") + " — " + (activeImageIndex + 1) + " / " + images.length;
-        viewerDownload.href = imageUrl;
-        viewerDownload.download = imageUrl.split("/").pop().split("?")[0] || "elwoic-screenshot";
-        viewerOriginal.href = imageUrl;
-        document.getElementById("image-viewer-prev").disabled = images.length < 2;
-        document.getElementById("image-viewer-next").disabled = images.length < 2;
+        const img = images[activeImageIndex];
+        const url = img.currentSrc || img.src;
+        viewerImage.src = url;
+        viewerImage.alt = img.alt || "ELWOIC app screenshot";
+        viewerCaption.textContent = (img.alt || "ELWOIC app screenshot") + " — " + (activeImageIndex + 1) + " / " + images.length;
+        viewerDownload.href = url;
+        viewerDownload.download = url.split("/").pop().split("?")[0] || "elwoic-screenshot";
+        viewerOriginal.href = url;
       }
-
-      function openImageViewer(image) {
+      function openImageViewer(img) {
         const images = availableImages();
-        const index = images.indexOf(image);
+        const index = images.indexOf(img);
         if (index < 0) return;
         previouslyFocusedElement = document.activeElement;
         showViewerImage(index);
@@ -1844,7 +1625,6 @@
         document.body.style.overflow = "hidden";
         document.getElementById("image-viewer-close").focus();
       }
-
       function closeImageViewer() {
         imageViewer.classList.remove("is-open");
         imageViewer.setAttribute("aria-hidden", "true");
@@ -1852,139 +1632,81 @@
         document.body.style.overflow = "";
         if (previouslyFocusedElement) previouslyFocusedElement.focus();
       }
-
-      imageSources.forEach(function (image, index) {
-        image.tabIndex = 0;
-        image.setAttribute("role", "button");
-        image.setAttribute("aria-haspopup", "dialog");
-        image.addEventListener("click", function () {
-          openImageViewer(image);
-        });
-        image.addEventListener("keydown", function (event) {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            openImageViewer(image);
-          }
-        });
+      imageSources.forEach(function (img) {
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.addEventListener("click", function () { openImageViewer(img); });
+        img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openImageViewer(img); } });
       });
-
       document.getElementById("image-viewer-close").addEventListener("click", closeImageViewer);
-      document.getElementById("image-viewer-prev").addEventListener("click", function () {
-        showViewerImage(activeImageIndex - 1);
-      });
-      document.getElementById("image-viewer-next").addEventListener("click", function () {
-        showViewerImage(activeImageIndex + 1);
-      });
-      imageViewer.addEventListener("click", function (event) {
-        if (event.target === imageViewer) closeImageViewer();
-      });
-      document.addEventListener("keydown", function (event) {
+      document.getElementById("image-viewer-prev").addEventListener("click", function () { showViewerImage(activeImageIndex - 1); });
+      document.getElementById("image-viewer-next").addEventListener("click", function () { showViewerImage(activeImageIndex + 1); });
+      imageViewer.addEventListener("click", function (e) { if (e.target === imageViewer) closeImageViewer(); });
+      document.addEventListener("keydown", function (e) {
         if (!imageViewer.classList.contains("is-open")) return;
-        if (event.key === "Escape") closeImageViewer();
-        if (event.key === "ArrowLeft") showViewerImage(activeImageIndex - 1);
-        if (event.key === "ArrowRight") showViewerImage(activeImageIndex + 1);
+        if (e.key === "Escape") closeImageViewer();
+        if (e.key === "ArrowLeft") showViewerImage(activeImageIndex - 1);
+        if (e.key === "ArrowRight") showViewerImage(activeImageIndex + 1);
       });
 
+      /* Copy SHA-256 */
       const copyBtn = document.getElementById("copy-sha256-btn");
       const shaEl = document.getElementById("sha256-value");
-
       if (copyBtn && shaEl) {
         copyBtn.addEventListener("click", async function () {
-          const hashText = shaEl.textContent.trim();
+          const text = shaEl.textContent.trim();
           try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              await navigator.clipboard.writeText(hashText);
-            } else {
-              const tempInput = document.createElement("textarea");
-              tempInput.value = hashText;
-              tempInput.setAttribute("readonly", "");
-              tempInput.style.position = "absolute";
-              tempInput.style.left = "-9999px";
-              document.body.appendChild(tempInput);
-              tempInput.select();
-              document.execCommand("copy");
-              document.body.removeChild(tempInput);
-            }
-            const originalLabel = copyBtn.textContent;
-            copyBtn.textContent = "Copied";
-            window.setTimeout(function () {
-              copyBtn.textContent = originalLabel;
-            }, 1800);
+            await navigator.clipboard.writeText(text);
+            const orig = copyBtn.textContent;
+            copyBtn.textContent = "Copied!";
+            window.setTimeout(function () { copyBtn.textContent = orig; }, 1800);
           } catch (_) {
             copyBtn.textContent = "Copy manually";
           }
         });
       }
 
+      /* Live Manifest Hydration */
       function extractReleaseTagUrl(downloadUrl) {
         const match = downloadUrl.match(/^(https:\/\/github\.com\/[^/]+\/[^/]+)\/releases\/download\/([^/]+)\//);
         return match ? { url: match[1] + "/releases/tag/" + match[2], tag: match[2] } : null;
       }
-
       function applyManifestToDom() {
         if (!latestManifest) return;
         const data = latestManifest;
         const isMl = currentLanguage === "ml";
-
         if (typeof data.version === "string" && data.version.trim()) {
           const ver = data.version.trim();
-          const heroVer = document.getElementById("hero-version");
-          const specVer = document.getElementById("spec-version");
-          if (heroVer) heroVer.textContent = ver;
-          if (specVer) specVer.textContent = ver;
+          if (document.getElementById("hero-version")) document.getElementById("hero-version").textContent = ver;
+          if (document.getElementById("spec-version")) document.getElementById("spec-version").textContent = ver;
         }
-
         if (typeof data.versionCode === "number" || typeof data.versionCode === "string") {
-          const specCode = document.getElementById("spec-code");
-          if (specCode) specCode.textContent = String(data.versionCode);
+          if (document.getElementById("spec-code")) document.getElementById("spec-code").textContent = String(data.versionCode);
         }
-
-        if (typeof data.sha256 === "string" && /^[a-fA-F0-9]{64}$/.test(data.sha256.trim())) {
-          if (shaEl) shaEl.textContent = data.sha256.trim().toLowerCase();
+        if (typeof data.sha256 === "string" && /^[a-fA-F0-9]{64}$/.test(data.sha256.trim()) && shaEl) {
+          shaEl.textContent = data.sha256.trim().toLowerCase();
         }
-
         if (typeof data.downloadUrl === "string" && data.downloadUrl.trim()) {
           try {
             const parsed = new URL(data.downloadUrl.trim());
             if (parsed.protocol === "https:" && parsed.hostname === ALLOWED_HOST) {
-              const cleanUrl = parsed.toString();
               const dlBtn = document.getElementById("primary-download-btn");
-              if (dlBtn) dlBtn.href = cleanUrl;
-
-              const tagInfo = extractReleaseTagUrl(cleanUrl);
+              if (dlBtn) dlBtn.href = parsed.toString();
+              const tagInfo = extractReleaseTagUrl(parsed.toString());
               if (tagInfo) {
-                const releaseBtn = document.getElementById("release-page-link");
-                if (releaseBtn) {
-                  releaseBtn.href = tagInfo.url;
-                  releaseBtn.textContent = isMl
-                    ? "റിലീസ് കുറിപ്പുകൾ (" + tagInfo.tag + ") ↗"
-                    : "Release Notes (" + tagInfo.tag + ") ↗";
-                }
-                const footerReleaseLink = document.querySelector('.footer-links a[href*="/releases/tag/"]');
-                if (footerReleaseLink) {
-                  footerReleaseLink.href = tagInfo.url;
-                  footerReleaseLink.textContent = "GitHub Release " + tagInfo.tag;
+                const relBtn = document.getElementById("release-page-link");
+                if (relBtn) {
+                  relBtn.href = tagInfo.url;
+                  relBtn.textContent = isMl ? "റിലീസ് കുറിപ്പുകൾ (" + tagInfo.tag + ") ↗" : "Release Notes (" + tagInfo.tag + ") ↗";
                 }
               }
             }
-          } catch (_) {
-            // Keep the existing known-good fallback links.
-          }
+          } catch (_) {}
         }
       }
-
-      // Progressive enhancement: retain the static release details if the manifest is unavailable.
       fetch(MANIFEST_URL, { cache: "no-store" })
-        .then(function (response) {
-          if (!response.ok) throw new Error("Manifest fetch failed");
-          return response.json();
-        })
-        .then(function (data) {
-          if (data && typeof data === "object") {
-            latestManifest = data;
-            applyManifestToDom();
-          }
-        })
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+        .then(function (data) { if (data && typeof data === "object") { latestManifest = data; applyManifestToDom(); } })
         .catch(function () {});
     })();
   </script>
