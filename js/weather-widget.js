@@ -441,9 +441,6 @@
       const rn = ld.rain || {};
 
       // 1. Wind Unit Conversion: Raw mph to km/h
-      const rawSpeedMph = wnd.speed_kmh != null ? parseFloat(wnd.speed_kmh) : 0;
-      const dayGustKmh = payload.daily_max_gust_kmh != null ? parseFloat(payload.daily_max_gust_kmh) : null;
-
       // 1. Wind telemetry: API already returns km/h
       const speedKmh = wnd.speed_kmh != null ? parseFloat(wnd.speed_kmh) : 0;
       const gustKmh = wnd.gust_kmh != null ? parseFloat(wnd.gust_kmh) : speedKmh;
@@ -453,7 +450,7 @@
       EngineState.windGust = gustKmh;
       EngineState.windDirDeg = wnd.direction_degrees != null ? parseFloat(wnd.direction_degrees) : 250;
       EngineState.windSign = (EngineState.windDirDeg > 180) ? 1 : -1;
-
+      
       // Solar & Radiative Input
       EngineState.solarWm2 = ld.solar_wm2 != null ? parseFloat(ld.solar_wm2) : 250;
       EngineState.uvi = ld.uvi != null ? parseFloat(ld.uvi) : 2;
