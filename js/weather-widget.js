@@ -444,8 +444,9 @@
       // 1. Wind telemetry: API already returns km/h
       const speedKmh = wnd.speed_kmh != null ? parseFloat(wnd.speed_kmh) : 0;
       const gustKmh = wnd.gust_kmh != null ? parseFloat(wnd.gust_kmh) : speedKmh;
-      const dayGustKmh = payload.daily_max_gust_kmh != null ? parseFloat(payload.daily_max_gust_kmh) : null;
-
+      const rawDayGust = nowcast?.conditions?.wind?.max_gust_kmh ?? payload.daily_max_gust_kmh;
+      const dayGustKmh = rawDayGust != null ? parseFloat(rawDayGust) : null;
+      
       EngineState.windSpeed = speedKmh;
       EngineState.windGust = gustKmh;
       EngineState.windDirDeg = wnd.direction_degrees != null ? parseFloat(wnd.direction_degrees) : 250;
