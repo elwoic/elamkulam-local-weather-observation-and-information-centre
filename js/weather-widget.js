@@ -442,8 +442,7 @@
 
       // 1. Wind Unit Conversion: Raw mph to km/h
       const rawSpeedMph = wnd.speed_kmh != null ? parseFloat(wnd.speed_kmh) : 0;
-      const rawGustMph = wnd.gust_kmh != null ? parseFloat(wnd.gust_kmh) : rawSpeedMph;
-      const rawDayGustMph = payload.daily_max_gust_kmh != null ? parseFloat(payload.daily_max_gust_kmh) : null;
+      const dayGustKmh = payload.daily_max_gust_kmh != null ? parseFloat(payload.daily_max_gust_kmh) : null;
 
       // 1. Wind telemetry: API already returns km/h
       const speedKmh = wnd.speed_kmh != null ? parseFloat(wnd.speed_kmh) : 0;
