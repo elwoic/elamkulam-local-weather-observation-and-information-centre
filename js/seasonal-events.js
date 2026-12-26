@@ -1,3 +1,4 @@
+
 /**
  * ELWOIC Seasonal Events Engine (seasonal-events.js)
  * Multi-season ready · Auto-expires by Asia/Kolkata (IST) date · Zero dependencies
@@ -19,23 +20,11 @@
   // Configure active & future seasons here.
   // Each event automatically stops after its `end` date (inclusive, IST).
   const EVENTS = {
-    newyear: {
-      id: "newyear",
-      start: { month: 12, day: 31 },
-      end: { month: 1, day: 1 },
-      hardStopAfter: "2027-01-02",
-      pillText: "Happy New Year 2027 · ELWOIC",
-      tickerText: "✦ Happy New Year 2027 from ELWOIC — Wishing Elamkulam a safe, peaceful & prosperous year ahead!",
-      icon: "🎉",
-      bulbPalette: ["#ffcc00", "#32ade6", "#ff6b9d", "#34c759", "#ffffff"],
-      snow: { enabled: false }
-    },
     christmas: {
       id: "christmas",
-      icon: "🎄",
       start: { month: 12, day: 20 },
-      end: { month: 1, day: 1 }, // Auto-stops after Jan 1 IST (even if you forget)
-      hardStopAfter: "2027-01-02", // Optional extra safety guard (YYYY-MM-DD IST)
+      end: { month: 12, day: 30 },
+      hardStopAfter: "2026-12-31",
       pillText: "Merry Christmas · ELWOIC",
       tickerText:
         "✦ Season’s Greetings from ELWOIC — Wishing Elamkulam a safe, bright & joyful Christmas!",
@@ -46,6 +35,16 @@
         mobileCount: 18,
         sparkles: 6
       }
+    },
+    newyear: {
+      id: "newyear",
+      start: { month: 12, day: 31 },
+      end: { month: 1, day: 1 },
+      hardStopAfter: "2027-01-02",
+      pillText: "Happy New Year 2027 · ELWOIC",
+      tickerText:
+        "✦ Happy New Year 2027 from ELWOIC — Wishing Elamkulam a safe, peaceful & prosperous year ahead!",
+      snow: { enabled: false, desktopCount: 0, mobileCount: 0, sparkles: 0 }
     }
     // Future examples you can enable later:
     // onam: { start: { month: 8, day: 20 }, end: { month: 9, day: 10 }, ... }
@@ -130,6 +129,27 @@
         background-size: 240% 100% !important;
         animation: elwoicStripeFlow 8s linear infinite;
       }
+
+      /* Quiet New Year treatment: refined colours, no moving decorations */
+      body.elwoic-seasonal-newyear .top-stripe {
+        height: 3px;
+        background: linear-gradient(90deg, #173b63 0%, #2b7180 38%, #d2ad55 72%, #173b63 100%) !important;
+        background-size: 100% 100% !important;
+        animation: none !important;
+      }
+
+      body.elwoic-seasonal-newyear #main-nav {
+        border-bottom: 1px solid rgba(43, 113, 128, 0.22);
+      }
+
+      body.elwoic-seasonal-newyear .elwoic-season-pill {
+        color: #173b63;
+        background: linear-gradient(100deg, #f2f8fb, #fffaf0);
+        border: 1px solid rgba(43, 113, 128, 0.35);
+        letter-spacing: 0.25px;
+        box-shadow: 0 1px 5px rgba(23, 59, 99, 0.06);
+      }
+
       @keyframes elwoicStripeFlow {
         0% { background-position: 0% 50%; }
         100% { background-position: 240% 50%; }
@@ -148,6 +168,7 @@
         position: relative;
         z-index: 102;
       }
+
       .elwoic-bulb-node {
         position: relative;
         width: 10px;
@@ -158,6 +179,7 @@
         box-shadow: 0 0 8px var(--bulb-color), 0 0 16px var(--bulb-color);
         animation: elwoicBulbBlink var(--blink-speed, 1.3s) ease-in-out var(--blink-delay, 0s) infinite;
       }
+
       .elwoic-bulb-node::before {
         content: "";
         position: absolute;
@@ -168,6 +190,7 @@
         border-radius: 1px;
         background: #0d3d6e;
       }
+
       .elwoic-bulb-node::after {
         content: "";
         position: absolute;
@@ -178,6 +201,7 @@
         border-radius: 50%;
         background: rgba(255,255,255,0.85);
       }
+
       @keyframes elwoicBulbBlink {
         0%, 100% { filter: brightness(1.35) saturate(1.2); transform: scale(1.06); }
         45%      { filter: brightness(0.35) saturate(0.6); transform: scale(0.92); }
@@ -199,6 +223,7 @@
         border: 1px solid #c9a227;
         white-space: nowrap;
       }
+
       .elwoic-snow-btn {
         margin-right: 6px;
         padding: 2px 7px;
@@ -211,13 +236,15 @@
         cursor: pointer;
         white-space: nowrap;
       }
+
       .elwoic-snow-btn:hover { background: #dcebfa; }
 
       /* Santa hat on left logo */
-      body.elwoic-seasonal-active .h-logo {
+      body.elwoic-seasonal-christmas .h-logo {
         position: relative !important;
         overflow: visible !important;
       }
+
       .elwoic-santa-hat {
         position: absolute;
         top: -16px;
@@ -259,30 +286,43 @@
     if (utilLeft && !document.querySelector(".elwoic-season-pill")) {
       const sep = document.createElement("div");
       sep.className = "util-sep";
+
       const pill = document.createElement("span");
       pill.className = "elwoic-season-pill";
-      pill.textContent = `${ev.icon || "✨"} ${ev.pillText}`;
+      pill.textContent = `${ev.id === "christmas" ? "🎄" : "✦"} ${ev.pillText}`;
+
       utilLeft.append(sep, pill);
     }
 
     const social = document.querySelector(".util-social");
-    if (social && !reducedMotion && !document.getElementById("elwoicSnowToggle")) {
+    if (
+      ev.snow &&
+      ev.snow.enabled &&
+      social &&
+      !reducedMotion &&
+      !document.getElementById("elwoicSnowToggle")
+    ) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.id = "elwoicSnowToggle";
       btn.className = "elwoic-snow-btn";
+
       const key = "elwoic_snow_off";
       const updateLabel = () => {
         btn.textContent = sessionStorage.getItem(key) === "1" ? "❄ Snow On" : "❄ Snow Off";
       };
+
       updateLabel();
+
       btn.addEventListener("click", () => {
         const next = sessionStorage.getItem(key) === "1" ? "0" : "1";
         sessionStorage.setItem(key, next);
         updateLabel();
+
         const canvas = document.getElementById("elwoic-snow-canvas");
         if (canvas) canvas.style.display = next === "1" ? "none" : "block";
       });
+
       social.parentNode.insertBefore(btn, social);
     }
   }
@@ -290,15 +330,18 @@
   function mountHat() {
     const leftLogo = document.querySelector(".h-logo");
     if (!leftLogo || leftLogo.querySelector(".elwoic-santa-hat")) return;
+
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 64 48");
     svg.setAttribute("aria-hidden", "true");
     svg.classList.add("elwoic-santa-hat");
+
     svg.innerHTML = `
       <path d="M8 36 C12 10, 38 4, 54 14 C46 18, 42 26, 42 36 Z" fill="#c92a2a"/>
       <rect x="4" y="34" width="42" height="10" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
       <circle cx="55" cy="16" r="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
     `;
+
     leftLogo.appendChild(svg);
   }
 
@@ -311,28 +354,30 @@
     strand.setAttribute("aria-hidden", "true");
 
     const count = window.innerWidth < 700 ? 16 : 32;
+
     for (let i = 0; i < count; i++) {
       const bulb = document.createElement("span");
       bulb.className = "elwoic-bulb-node";
+
       const color = ev.bulbPalette[i % ev.bulbPalette.length];
       bulb.style.setProperty("--bulb-color", color);
       bulb.style.setProperty("--blink-speed", `${(0.95 + (i % 5) * 0.22).toFixed(2)}s`);
       bulb.style.setProperty("--blink-delay", `${((i % 8) * 0.18).toFixed(2)}s`);
+
       strand.appendChild(bulb);
     }
+
     nav.insertAdjacentElement("afterend", strand);
   }
 
   function mountTicker(ev) {
     const ticker = document.querySelector(".ticker-text");
     if (!ticker || ticker.dataset.seasonalDone) return;
+
     ticker.dataset.seasonalDone = "1";
+
     const extra = document.createElement("span");
-    extra.appendChild(document.createTextNode("  |  "));
-    const greeting = document.createElement("span");
-    greeting.className = "hl";
-    greeting.textContent = ev.tickerText;
-    extra.appendChild(greeting);
+    extra.textContent = `  |  ${ev.tickerText}`;
     ticker.appendChild(extra);
   }
 
@@ -343,9 +388,11 @@
     const canvas = document.createElement("canvas");
     canvas.id = "elwoic-snow-canvas";
     canvas.setAttribute("aria-hidden", "true");
+
     if (sessionStorage.getItem("elwoic_snow_off") === "1") {
       canvas.style.display = "none";
     }
+
     document.body.appendChild(canvas);
 
     const ctx = canvas.getContext("2d");
@@ -353,6 +400,7 @@
     let h = (canvas.height = window.innerHeight);
 
     const total = w < 700 ? ev.snow.mobileCount : ev.snow.desktopCount;
+
     const flakes = Array.from({ length: total }, (_, idx) => ({
       x: Math.random() * w,
       y: Math.random() * h,
@@ -368,6 +416,7 @@
       ctx.translate(x, y);
       ctx.strokeStyle = "rgba(201, 162, 39, 0.75)";
       ctx.lineWidth = 1.2;
+
       for (let i = 0; i < 3; i++) {
         ctx.rotate(Math.PI / 3);
         ctx.beginPath();
@@ -375,18 +424,24 @@
         ctx.lineTo(radius, 0);
         ctx.stroke();
       }
+
       ctx.restore();
     }
 
     function tick() {
       if (canvas.style.display !== "none" && !document.hidden) {
         ctx.clearRect(0, 0, w, h);
+
         for (const f of flakes) {
           f.y += f.vy;
           f.phase += 0.025;
           f.x += f.vx + Math.sin(f.phase) * 0.45;
 
-          if (f.y > h + 12) { f.y = -12; f.x = Math.random() * w; }
+          if (f.y > h + 12) {
+            f.y = -12;
+            f.x = Math.random() * w;
+          }
+
           if (f.x > w + 12) f.x = -12;
           if (f.x < -12) f.x = w + 12;
 
@@ -396,6 +451,7 @@
             ctx.save();
             ctx.beginPath();
             ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+
             // Ice-blue fill + navy rim so it stays crisp on pure white
             ctx.fillStyle = "rgba(186, 222, 251, 0.92)";
             ctx.shadowColor = "rgba(13, 61, 110, 0.35)";
@@ -408,6 +464,7 @@
           }
         }
       }
+
       requestAnimationFrame(tick);
     }
 
@@ -421,10 +478,16 @@
 
   function init() {
     document.body.classList.add("elwoic-seasonal-active");
+    document.body.classList.add(`elwoic-seasonal-${activeEvent.id}`);
+
     injectStyles(activeEvent);
     mountUtilityUI(activeEvent);
-    if (activeEvent.id === "christmas") mountHat();
-    mountBulbStrand(activeEvent);
+
+    if (activeEvent.id === "christmas") {
+      mountHat();
+      mountBulbStrand(activeEvent);
+    }
+
     mountTicker(activeEvent);
     mountVisibleSnow(activeEvent);
   }
