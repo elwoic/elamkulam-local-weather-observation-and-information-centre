@@ -7,6 +7,7 @@
  *
  * Preview overrides:
  *   ?event=christmas   (force Christmas on)
+ *   ?event=newyear     (force New Year on)
  *   ?event=off         (force off)
  *   ?christmas=1 / 0   (backwards-compatible)
  */
@@ -18,8 +19,20 @@
   // Configure active & future seasons here.
   // Each event automatically stops after its `end` date (inclusive, IST).
   const EVENTS = {
+    newyear: {
+      id: "newyear",
+      start: { month: 12, day: 31 },
+      end: { month: 1, day: 1 },
+      hardStopAfter: "2027-01-02",
+      pillText: "Happy New Year 2027 · ELWOIC",
+      tickerText: "✦ Happy New Year 2027 from ELWOIC — Wishing Elamkulam a safe, peaceful & prosperous year ahead!",
+      icon: "🎉",
+      bulbPalette: ["#ffcc00", "#32ade6", "#ff6b9d", "#34c759", "#ffffff"],
+      snow: { enabled: false }
+    },
     christmas: {
       id: "christmas",
+      icon: "🎄",
       start: { month: 12, day: 20 },
       end: { month: 1, day: 1 }, // Auto-stops after Jan 1 IST (even if you forget)
       hardStopAfter: "2027-01-02", // Optional extra safety guard (YYYY-MM-DD IST)
@@ -248,7 +261,7 @@
       sep.className = "util-sep";
       const pill = document.createElement("span");
       pill.className = "elwoic-season-pill";
-      pill.textContent = `🎄 ${ev.pillText}`;
+      pill.textContent = `${ev.icon || "✨"} ${ev.pillText}`;
       utilLeft.append(sep, pill);
     }
 
@@ -315,7 +328,11 @@
     if (!ticker || ticker.dataset.seasonalDone) return;
     ticker.dataset.seasonalDone = "1";
     const extra = document.createElement("span");
-    extra.innerHTML = `&nbsp;&nbsp;|&nbsp;&nbsp;<span class="hl">${ev.tickerText}</span>`;
+    extra.appendChild(document.createTextNode("  |  "));
+    const greeting = document.createElement("span");
+    greeting.className = "hl";
+    greeting.textContent = ev.tickerText;
+    extra.appendChild(greeting);
     ticker.appendChild(extra);
   }
 
@@ -406,7 +423,7 @@
     document.body.classList.add("elwoic-seasonal-active");
     injectStyles(activeEvent);
     mountUtilityUI(activeEvent);
-    mountHat();
+    if (activeEvent.id === "christmas") mountHat();
     mountBulbStrand(activeEvent);
     mountTicker(activeEvent);
     mountVisibleSnow(activeEvent);
